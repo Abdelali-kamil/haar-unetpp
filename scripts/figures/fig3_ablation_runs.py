@@ -9,7 +9,7 @@ plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Liberatio
 import pathlib, pandas as pd
 _r = pd.read_csv(pathlib.Path(__file__).resolve().parents[2] / "results/ablation/run_means.csv")
 _name = {"maxpool_projection": "Max-pool + projection", "space_to_depth": "Space-to-depth", "haar_dwt": "3D Haar DWT (ours)"}
-RUNS = {_name[v]: {int(r.seed): (round(r.heldout_fold0, 4), round(r.ds007045, 4)) for r in _r[(_r.variant == v) & _r.seed.isin([42, 1, 2])].itertuples()}
+RUNS = {_name[v]: {int(r.seed): (round(r.heldout, 4), round(r.ds007045, 4)) for r in _r[(_r.variant == v) & _r.seed.isin([42, 1, 2])].itertuples()}
         for v in ("maxpool_projection", "space_to_depth", "haar_dwt")}   # arm: {seed: (held-out 200, independent cohort 363)}
 TABLE1 = {"Max-pool + projection": ((0.9035, 0.0030), (0.9135, 0.0014)), "Space-to-depth": ((0.9014, 0.0010), (0.9114, 0.0038)),
           "3D Haar DWT (ours)": ((0.9019, 0.0016), (0.9121, 0.0011))}

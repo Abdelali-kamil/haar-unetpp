@@ -1,5 +1,5 @@
 {
- "description": "Training-recipe comparison on the 200 held-out cases of the first fold (averaged weights, 8-flip TTA, threshold 0.5, no post-processing). Gains are relative to the batch-normalisation/AdamW recipe with 95% paired bootstrap intervals.",
+ "description": "Training-recipe comparison on the 200 held-out ablation cases (averaged weights, 8-flip TTA, threshold 0.5, no post-processing). Gains are relative to the batch-normalisation/AdamW recipe with 95% paired bootstrap intervals.",
  "mean_dice": {
   "batchnorm_adamw": 0.8841852588933935,
   "henry_recipe_adopted": 0.9006749010400958,

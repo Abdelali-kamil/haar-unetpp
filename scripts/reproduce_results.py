@@ -17,8 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]; RES = ROOT / "results"
 HD_PENALTY = 373.13
 METHODS = ["nnunet", "henry_et_al", "nnformer", "segresnet", "swin_unetr", "transbts", "unetr", "unet3d"]
 LABEL = {"nnunet": "nnU-Net", "henry_et_al": "Henry et al.", "nnformer": "nnFormer", "segresnet": "SegResNet", "swin_unetr": "Swin UNETR",
-         "transbts": "TransBTS", "unetr": "UNETR", "unet3d": "3D U-Net", "haar_unetpp_single": "Haar U-Net++ (ours)",
-         "nnunet_fivefold": "nnU-Net, five-fold", "haar_unetpp_fivefold": "Haar U-Net++, five-fold"}
+         "transbts": "TransBTS", "unetr": "UNETR", "unet3d": "3D U-Net", "haar_unetpp_single": "Haar U-Net++ (ours)"}
 
 
 def ci(a, n=10000, s=0):
@@ -73,6 +72,7 @@ def marks(t):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--skip-hl", action="store_true"); a = ap.parse_args()
     R = {}; pd.set_option("display.width", 200)
+    emp = pd.read_csv(RES / "sensitivity/ds007045_reference_et_empty.csv", index_col=0).et_empty   # cases without reference ET
     singles = METHODS + ["haar_unetpp_single"]
     for folder, name in (("brats2021_test", "table2_brats2021"), ("ds007045", "table3_ds007045")):
         t, ds = table(folder, singles); x = np.stack([d.Dice_Mean.values for d in ds], 1)
@@ -83,31 +83,26 @@ def main():
         R[name] = dict(table=t.round(6).reset_index().to_dict("records"), marks=marks(t).reset_index().to_dict("records"),
                        ours_mean_ci_2000=[float(x[:, 8].mean()), float(lo), float(hi)],
                        comparisons={LABEL[k]: c for k, c in zip(METHODS, cmp)})
+        if folder == "brats2021_test":
+            # Figure 5 cases: the test cases whose mean Dice is closest to the 25th, 50th and 75th percentiles (fixed rule)
+            m = pd.Series(x[:, 8], index=ds[0].index)
+            R["fig5_cases"] = {str(q): (m - m.quantile(q)).abs().idxmin() for q in (.25, .5, .75)}; print("Fig. 5 cases:", R["fig5_cases"])
         if folder == "ds007045":
+            # ET Dice on the cases with reference ET (the 14 cases without reference ET score 1 or 0)
+            et = np.stack([d.Dice_ET.values for d in ds], 1); e = emp.loc[ds[0].index].values; pos = et[~e].mean(0)
+            order = [LABEL[k] for k in np.array(singles)[np.argsort(-pos)]]
+            R[name]["et_reference_positive"] = dict(n=int((~e).sum()), n_without_reference_et=int(e.sum()),
+                                                    ours_left_empty=int((et[e, 8] == 1).sum()), ours_mean=float(pos[8]),
+                                                    ranking=order, means={LABEL[k]: float(v) for k, v in zip(singles, pos)})
             nn = x[:, 8] - x[:, 0]; R[name]["ours_minus_nnunet_mean_ci"] = [float(nn.mean()), *map(float, ci(nn))]
             if not a.skip_hl: R[name]["ours_minus_nnunet_hodges_lehmann"] = list(map(float, hodges_lehmann(nn)))
             hd = t.loc[["Haar U-Net++ (ours)", "nnU-Net"]]
             R[name]["undefined_hd95"] = hd.undefined_hd95.to_dict()
             gap = hd.HD95_Mean.diff().iloc[-1] * -1; penalty = (hd.undefined_hd95.iloc[0] - hd.undefined_hd95.iloc[1]) * HD_PENALTY / (3 * len(x))
             R[name]["mean_hd95_gap_to_nnunet"] = float(gap); R[name]["net_penalty_contribution"] = float(penalty)
-            # five-fold models
-            t5, d5 = table(folder, ["nnunet_fivefold", "haar_unetpp_fivefold"]); x5 = np.stack([d.Dice_Mean.loc[ds[0].index].values for d in d5], 1)
-            diff = x5[:, 1] - x5[:, 0]; p = float(st.wilcoxon(diff).pvalue)
-            vs_single = compare(x5[:, 1], x[:, :8])
-            print("\n=== five-fold models (ds007045) ===\n" + t5.round(4).to_string())
-            R["table3_fivefold"] = dict(table=t5.round(6).reset_index().to_dict("records"), marks=marks(t5).reset_index().to_dict("records"),
-                                        ours_minus_nnunet=[float(diff.mean()), *map(float, ci(diff))], wilcoxon_p=p,
-                                        vs_single_networks={LABEL[k]: c for k, c in zip(METHODS, vs_single)})
-            # representative cases for Fig. 5 (fixed rule)
-            ids = ds[0].index; h = x[:, 8, None] - x[:, [1, 2]]; picks = {}
-            for q in (.25, .5, .75):
-                ix = np.abs(x[:, 8] - np.quantile(x[:, 8], q)).argsort()[:10]; z = h[ix] - np.median(h, 0)
-                picks[str(q)] = ids[ix[np.abs(z).sum(1).argmin()]]
-            R["fig5_cases"] = picks; print("Fig. 5 cases:", picks)
     # ---------------- ablation (Table 1, Fig. 3, sensitivity) ----------------
-    emp = pd.read_csv(RES / "sensitivity/ds007045_reference_et_empty.csv", index_col=0).et_empty
     R["ablation"] = {}
-    for ep, f in (("heldout_fold0", "heldout_fold0_mean_dice_per_case.csv"), ("ds007045", "ds007045_mean_dice_per_case.csv")):
+    for ep, f in (("heldout", "heldout_mean_dice_per_case.csv"), ("ds007045", "ds007045_mean_dice_per_case.csv")):
         A = pd.read_csv(RES / "ablation" / f, index_col=0); u = A.values.reshape(len(A), 3, 6)   # variants: haar_dwt, maxpool, s2d
         assert [c.rsplit("_seed", 1)[0] for c in A.columns[::6]] == ["haar_dwt", "maxpool_projection", "space_to_depth"]
         assert [c.rsplit("_seed", 1)[1] for c in A.columns[:6]] == ["1", "2", "3", "4", "5", "42"]

@@ -9,7 +9,7 @@ methods is not redistributed here. Clone each repository at the pinned commit an
 
 | Method | Official code (pinned commit) | Licence | Our changes | Inference |
 |---|---|---|---|---|
-| nnU-Net | [MIC-DKFZ/nnUNet](https://github.com/MIC-DKFZ/nnUNet) `ded2aa3a4c81` | Apache-2.0 | none (3d_fullres, region-based BraTS labels; one model on all 1,000 cases, plus five folds on `splits/folds/`) | nnU-Net default (mirroring TTA) |
+| nnU-Net | [MIC-DKFZ/nnUNet](https://github.com/MIC-DKFZ/nnUNet) `ded2aa3a4c81` | Apache-2.0 | none (3d_fullres, region-based BraTS labels; one model on all 1,000 cases) | nnU-Net default (mirroring TTA) |
 | Swin UNETR | [Project-MONAI/research-contributions](https://github.com/Project-MONAI/research-contributions) `21ed8e57c725`, `SwinUNETR/BRATS21` | Apache-2.0 | data list `monai_brats21/jsons/brats2021_train1000_val126.json` | no TTA, no post-processing |
 | SegResNet, UNETR, 3D U-Net | same MONAI BRATS21 pipeline; networks from the authors' implementations | Apache-2.0 / MIT | `monai_brats21/` (`main.py --model_name segresnet\|unetr\|unet3d`, `models_extra3.py`); 3D U-Net and UNETR trained in full precision | no TTA, no post-processing |
 | Henry et al. | [lescientifik/open_brats2020](https://github.com/lescientifik/open_brats2020) `e5f98961328a` | none stated | one inference correction, described in `henry_et_al/corrections.txt` | authors' TTA |

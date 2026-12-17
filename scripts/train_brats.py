@@ -293,7 +293,7 @@ def main():
     parser.add_argument("--eval-every", type=int, default=1)
     # Recipe options; every option is off by default.
     parser.add_argument("--train-ids", default=None, help="file: train only on these ids (a fold's training cases)")
-    parser.add_argument("--oof-ids", default=None, help="file: the fold's out-of-fold ids (asserted disjoint; never used)")
+    parser.add_argument("--oof-ids", default=None, help="file: the held-out ids of the training subset (asserted disjoint; never used)")
     parser.add_argument("--no-val", action="store_true", help="no VAL loader, no VAL evaluation, no best checkpoint")
     parser.add_argument("--loss", default="focal_dice", choices=("focal_dice", "bce_batchdice"))
     parser.add_argument("--optimizer", default="adamw", choices=("adamw", "ranger"))
@@ -336,12 +336,12 @@ def main():
         assert args.oof_ids, "--train-ids needs --oof-ids (the fold's held-out ids) for the disjointness checks"
         _ids = open(args.train_ids).read().split(); _oof = open(args.oof_ids).read().split()
         assert len(set(_ids)) == len(_ids) and len(set(_oof)) == len(_oof), "duplicate ids in the fold files"
-        assert not (set(_ids) & set(_oof)), "training and out-of-fold ids overlap"
-        assert set(_ids) | set(_oof) == set(_tr), "training + out-of-fold ids are not exactly the 1,000 training cases"
+        assert not (set(_ids) & set(_oof)), "training and held-out ids overlap"
+        assert set(_ids) | set(_oof) == set(_tr), "training + held-out ids are not exactly the 1,000 training cases"
         assert not ((set(_ids) | set(_oof)) & (set(_val) | set(_test))), "a VAL or TEST id is in the fold files"
         train_dataset.datas = [d for d in train_dataset.datas if d["id"] in set(_ids)]
         assert sorted(d["id"] for d in train_dataset.datas) == sorted(_ids), "fold subset not matched"
-        print(f"[INFO] fold subset: training on {len(train_dataset)} cases; {len(_oof)} out-of-fold held out")
+        print(f"[INFO] training subset: training on {len(train_dataset)} cases; {len(_oof)} held out")
     print(f"[INFO] Split: train={len(train_dataset)}, val={len(val_dataset)}, "
           f"test={len(test_ids)} (test is held out, never scored here)")
     print(f"[INFO] Augmentation: {'on' if args.data_aug else 'OFF'} | "

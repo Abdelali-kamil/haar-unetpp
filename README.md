@@ -3,7 +3,8 @@
 Code and per-case results for the paper
 
 > **Haar U-Net++: A 3D Wavelet Network for Brain Tumour Segmentation on BraTS 2021 and an Independent Glioblastoma Cohort**
-> Kamil Abdelali, Ruiquan Ge, Hui Jin. Hangzhou Dianzi University.
+> Kamil Abdelali, Hui Jin, Ruiquan Ge. Hangzhou Dianzi University.
+> Corresponding author: Kamil Abdelali (kamilabdelali20@gmail.com).
 
 The network is a five-level 3D U-Net++ in which every encoder downsampling step is an all-band 3D Haar discrete wavelet
 transform (DWT). It is compared with eight published methods retrained on the same 1,000 BraTS 2021 cases. It is
@@ -16,9 +17,9 @@ projection, each trained several times.
 | Folder | Contents |
 |---|---|
 | `brats_gbm/` | network (`model.py`), data loading and augmentation (`data/`), sliding-window inference with 8-flip TTA, post-processing, Dice/HD95 metrics and post-processing selection (`eval/`), data paths (`paths.py`) |
-| `scripts/` | training (`train_brats.py`, `train_swa.py`), inference (`evaluate_brats.py`, `predict_external.py`, `predict_external_fivefold.py`), post-processing selection and scoring, Grad-CAM, efficiency, statistics (`reproduce_results.py`), figures, external-cohort download/staging/overlap screen (`data/`) |
-| `configs/` | the exact commands of every experiment (single network, five-fold model, ablation, recipe comparison) |
-| `splits/` | fixed case lists: BraTS 2021 train/validation/test (1,000/126/125), the five folds, and the 363 ds007045 cases |
+| `scripts/` | training (`train_brats.py`, `train_swa.py`), inference (`evaluate_brats.py`, `predict_external.py`), post-processing selection and scoring, Grad-CAM, efficiency, statistics (`reproduce_results.py`), figures, external-cohort download/staging/overlap screen (`data/`) |
+| `configs/` | the exact commands of every experiment (single network, ablation, recipe comparison) |
+| `splits/` | fixed case lists: BraTS 2021 train/validation/test (1,000/126/125), the 800/200 ablation split of the training cases, and the 363 ds007045 cases |
 | `results/` | per-case Dice and HD95 of every method on both test sets, ablation runs, sensitivity inputs, selected post-processing settings |
 | `baselines/` | how the eight compared methods were trained, with our patches against the official code |
 | `tests/` | unit tests and a test that every table value of the paper is reproduced from `results/` |
@@ -69,12 +70,10 @@ GeForce RTX 5090 (about 30 hours for the single network).
 
 ```bash
 bash configs/train_single_network.sh       # Haar U-Net++ on all 1,000 training cases
-bash configs/train_five_fold.sh            # one network per fold (five-fold model)
 bash configs/train_ablation.sh             # Haar DWT vs max-pooling + projection vs space-to-depth, seeds 42,1,2 (+3,4,5)
-bash configs/train_recipe_comparison.sh    # training-recipe comparison on the first fold
+bash configs/train_recipe_comparison.sh    # training-recipe comparison on the ablation split
 bash configs/evaluate_single_network.sh    # validation/test/ds007045 probabilities, post-processing selection, scoring
-bash configs/evaluate_five_fold.sh         # out-of-fold selection, five-network average on ds007045
-bash configs/evaluate_ablation.sh          # held-out first-fold cases and ds007045 for every ablation run
+bash configs/evaluate_ablation.sh          # 200 held-out ablation cases and ds007045 for every ablation run
 ```
 
 Preprocessing (per-sequence clipping at the 1st and 99th percentiles of positive voxels, min-max scaling, one random
@@ -86,20 +85,24 @@ annealing) and an equal average of 51 snapshots. Loss: focal binary cross-entrop
 heads (weights 0.25, 0.5, 0.75, 1). The final weight-averaged weights are used (no validation-based checkpoint selection).
 Inference: 128^3 windows, stride 64, Gaussian blending, 8-flip TTA, threshold 0.5. Post-processing: nesting ET within TC
 within WT, removal of six-connected components smaller than 5/20/50 voxels (ET/TC/WT; the largest is kept if all are
-smaller), and relabelling of small ET volumes; the setting is selected on held-out data (`scripts/select_postprocessing.py`):
-validation cases for the single network (ET minimum 100 voxels), out-of-fold predictions for the five-fold model (500).
+smaller), and relabelling of small ET volumes; the setting is selected on the 126 validation cases
+(`scripts/select_postprocessing.py`; ET minimum 100 voxels).
 
 ## Grad-CAM (Figure 5)
 
 ```bash
-export SINGLE_NET_CKPT=checkpoints/single_network/single_network_swa_final.pth   # trained single network
-export SINGLE_NET_PROBS=outputs/single_network/ds007045/probs                    # from configs/evaluate_single_network.sh
-python scripts/gradcam.py                  # Grad-CAM maps for the three representative cases (CPU)
+export SINGLE_NET_CKPT=checkpoints/single_network/single_network_swa_final.pth   # trained network
+export SINGLE_NET_PROBS=outputs/single_network/test/probs                        # BraTS 2021 test probabilities (configs/evaluate_single_network.sh)
+python scripts/gradcam.py                  # Grad-CAM maps for the three Figure 5 cases (CPU)
 python scripts/figures/fig5_gradcam.py     # Figure 5 (re-checks every Dice against results/per_case)
 ```
 
-Maps are computed on one 128^3 window per case and scaled to [0,1] separately for each map, so colours show relative
-contributions within a map, not across maps.
+Cases: the BraTS 2021 test cases whose mean Dice is closest to the 25th, 50th and 75th percentiles of the per-case mean
+Dice (BraTS2021_01249, BraTS2021_01400, BraTS2021_00046). Grad-CAM is computed at the last decoder node x^{0,4} (input
+resolution) on one 128^3 window centred on the predicted whole tumour, without TTA or post-processing. For each region the
+target is the sum of its logits over voxels with probability > 0.5, the channel weights are the spatially averaged
+gradients, the weighted sum is rectified, and each map is divided by its maximum, so colours show relative contributions
+within a map, not across maps.
 
 ## Compared methods
 

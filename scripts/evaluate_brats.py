@@ -5,7 +5,7 @@ Full-volume sliding-window inference at 128^3 with stride 64, Gaussian blending 
 probability threshold 0.5. Inputs: [t1, t1ce, t2, flair] with percentile-clipped min-max normalisation (the training
 convention). --save-probs writes the probability maps used for post-processing selection and scoring
 (scripts/select_postprocessing.py, scripts/score_probabilities.py). Cases must belong to the named partition:
-"internal_validation" (validation and test cases) or "train" (out-of-fold predictions of a fold network).
+"internal_validation" (validation and test cases) or "train" (held-out training cases, such as the 200 ablation cases).
 """
 from __future__ import annotations
 

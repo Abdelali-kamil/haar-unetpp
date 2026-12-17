@@ -3,12 +3,9 @@
 
 Candidates: thresholding alone ("none") and the 30 settings of brats_gbm/eval/ppselect.py. Rule: highest mean Dice;
 among settings within 0.001 of the best, "none" if it is eligible, otherwise the lowest mean HD95 (undefined distances
-skipped per region). In the paper: single network -> the 126 validation cases (choice: components, x1, ET 100);
-five-fold model -> the 1,000 out-of-fold predictions, each case predicted by the fold network that did not train on it
-(choice: components, x1, ET 500). Test cases are never read.
-Usage:
-  single network : python scripts/select_postprocessing.py --probs VAL_PROBS --cases splits/brats2021_val.txt --out pp_val.json
-  five-fold model: python scripts/select_postprocessing.py --probs F0 F1 F2 F3 F4 --cases splits/folds/fold{0..4}_heldout.txt --out pp_oof.json"""
+skipped per region). In the paper the 126 validation cases select the setting of our network (choice: components,
+x1, ET 100). Test cases are never read.
+Usage: python scripts/select_postprocessing.py --probs VAL_PROBS --cases splits/brats2021_val.txt --out pp_val.json"""
 import sys, json, argparse, pathlib, numpy as np
 from concurrent.futures import ProcessPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))

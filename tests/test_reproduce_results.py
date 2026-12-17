@@ -5,7 +5,6 @@ import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 EXP = json.loads((ROOT / "tests/expected_manuscript_values.json").read_text())
-NAMES = {"Haar U-Net++ (ours)": "Haar U-Net++ (ours)", "Haar U-Net++, five-fold": "Haar U-Net++, five-fold", "nnU-Net, five-fold": "nnU-Net, five-fold"}
 COLS = ["Dice_ET", "Dice_TC", "Dice_WT", "Dice_Mean", "HD95_ET", "HD95_TC", "HD95_WT", "HD95_Mean"]
 
 
@@ -33,11 +32,11 @@ def test_table2_brats2021(R):
     t = R["table2_brats2021"]; check_table(t["table"], t["marks"], EXP["table2_brats2021"], t["comparisons"])
 
 
-def test_table3_single_and_fivefold(R):
+def test_table3_ds007045(R):
     t = R["table3_ds007045"]; check_table(t["table"], t["marks"], EXP["table3_ds007045"], t["comparisons"])
-    f = R["table3_fivefold"]; check_table(f["table"], [{k: ("best" if v == "best" else "") for k, v in m.items()} for m in f["marks"]], EXP["table3_ds007045"])
-    assert ci(f["ours_minus_nnunet"]) == EXP["text"]["fivefold_ours_minus_nnunet"] and f"{f['wilcoxon_p']:.2f}" == EXP["text"]["fivefold_wilcoxon_p"]
-    assert sorted(k for k, c in f["vs_single_networks"].items() if c["significant"]) == sorted(EXP["text"]["fivefold_significant_vs"])
+    p = t["et_reference_positive"]; T = EXP["text"]["et_reference_positive"]
+    assert [p["n_without_reference_et"], p["ours_left_empty"], p["n"]] == T["counts"]
+    assert [f"{p['ours_mean']:.3f}", p["ranking"].index("Haar U-Net++ (ours)") + 1, p["ranking"][0], f"{p['means'][p['ranking'][0]]:.3f}"] == T["ours_rank_best"]
 
 
 def test_text_values(R):
@@ -55,23 +54,23 @@ def test_text_values(R):
 def test_ablation(R):
     E1 = EXP["table1"]; A = R["ablation"]
     for i, name in enumerate(["3D Haar DWT (ours)", "Max-pool + projection", "Space-to-depth"]):
-        for ep, key in (("heldout_fold0", "heldout"), ("ds007045", "ds007045")):
+        for ep, key in (("heldout", "heldout"), ("ds007045", "ds007045")):
             r = A[ep]["3_runs"]; assert [f"{r['variant_mean'][i]:.4f}", f"{r['variant_sd'][i]:.4f}"] == E1[name][key], (name, ep)
     for k, name in (("dwt_minus_maxpool", "DWT $-$ max-pool"), ("dwt_minus_s2d", "DWT $-$ space-to-depth")):
-        got = [f"{v:+.4f}" for ep in ("heldout_fold0", "ds007045") for v in (A[ep]["3_runs"]["contrasts"][k][z] for z in ("diff", "lo", "hi"))]
+        got = [f"{v:+.4f}" for ep in ("heldout", "ds007045") for v in (A[ep]["3_runs"]["contrasts"][k][z] for z in ("diff", "lo", "hi"))]
         assert got == E1[name], (k, got)
-        assert not A["heldout_fold0"]["3_runs"]["contrasts"][k]["significant"] and not A["ds007045"]["3_runs"]["contrasts"][k]["significant"]
-    s42 = A["heldout_fold0"]["3_runs_without_seed42"]
+        assert not A["heldout"]["3_runs"]["contrasts"][k]["significant"] and not A["ds007045"]["3_runs"]["contrasts"][k]["significant"]
+    s42 = A["heldout"]["3_runs_without_seed42"]
     assert [f"{c['diff']:+.5f} [{c['lo']:+.5f}, {c['hi']:+.5f}]" for c in s42.values()] == EXP["text"]["seed42_excluded_heldout"]
-    assert [f"{v:.4f}" for v in A["heldout_fold0"]["6_runs"]["variant_mean"]] == EXP["text"]["six_runs_heldout_means"]
+    assert [f"{v:.4f}" for v in A["heldout"]["6_runs"]["variant_mean"]] == EXP["text"]["six_runs_heldout_means"]
     assert [f"{v:.4f}" for v in A["ds007045"]["6_runs"]["variant_mean"]] == EXP["text"]["six_runs_ds007045_means"]
-    six = [ci([c["diff"], c["lo"], c["hi"]]) for ep in ("heldout_fold0", "ds007045") for c in A[ep]["6_runs"]["contrasts"].values()]
-    assert six == EXP["text"]["six_runs_contrasts"] and not any(c["significant"] for ep in ("heldout_fold0", "ds007045") for c in A[ep]["6_runs"]["contrasts"].values())
+    six = [ci([c["diff"], c["lo"], c["hi"]]) for ep in ("heldout", "ds007045") for c in A[ep]["6_runs"]["contrasts"].values()]
+    assert six == EXP["text"]["six_runs_contrasts"] and not any(c["significant"] for ep in ("heldout", "ds007045") for c in A[ep]["6_runs"]["contrasts"].values())
     sub = A["ds007045"]["3_runs"]["et_nonempty_subgroup"]["dwt_minus_s2d"]
     assert f"{sub['diff']:+.4f} [{sub['lo']:+.5f}, {sub['hi']:+.4f}]" == EXP["text"]["et_nonempty_three_run_dwt_minus_s2d"] and sub["significant"]
     assert not A["ds007045"]["6_runs"]["et_nonempty_subgroup"]["dwt_minus_s2d"]["significant"]
 
 
 def test_recipe_gain():
-    d = json.loads((ROOT / "results/recipe_comparison_fold0.json").read_text())["gain_vs_batchnorm_adamw"]["henry_recipe_adopted"]
+    d = json.loads((ROOT / "results/recipe_comparison.json").read_text())["gain_vs_batchnorm_adamw"]["henry_recipe_adopted"]
     assert f"{d['gain']:+.3f} [{d['lo']:+.3f}, {d['hi']:+.3f}]" == EXP["text"]["recipe_gain"]

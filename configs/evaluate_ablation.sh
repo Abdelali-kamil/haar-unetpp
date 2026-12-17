@@ -4,6 +4,7 @@
 source "$(dirname "$0")/common.sh"
 for D in dwt3d maxpool3d_matched space_to_depth; do for S in 42 1 2 3 4 5; do
   CK=$CKPT/ablation/${D}_s$S/${D}_s${S}_swa_final.pth; O=$OUT/ablation/${D}_s$S
+  if [ "$D" = dwt3d ] && [ "$S" = 42 ]; then CK=$CKPT/five_fold/fold0/fold0_swa_final.pth; fi   # first-fold member of the five-fold model
   $PY scripts/evaluate_brats.py --partition train --cases splits/folds/fold0_heldout.txt --checkpoint $CK \
       --axis-order sitk --save-probs $O/heldout/probs --out-dir $O/heldout --tag heldout
   $PY scripts/score_probabilities.py --probs $O/heldout/probs --dataset brats2021 --cases splits/folds/fold0_heldout.txt --pp none --out $O/per_case_heldout.csv

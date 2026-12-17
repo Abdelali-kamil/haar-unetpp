@@ -1,5 +1,5 @@
-"""Figure 3: per-case mean Dice of the nine single networks on (a) the BraTS 2021 test set and (b) ds007045.
-Reads results/per_case. Usage: python scripts/figures/fig3_boxplots.py OUT.pdf"""
+"""Figure 4: per-case mean Dice of the nine single networks on (a) the BraTS 2021 test set and (b) ds007045.
+Reads results/per_case. Usage: python scripts/figures/fig4_boxplots.py OUT.pdf"""
 import sys
 import os, json, pathlib, numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt

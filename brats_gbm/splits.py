@@ -10,8 +10,9 @@ import numpy as np
 import pandas as pd
 
 BRATS_TRAIN_FRAC = 0.8
-# Fraction of the 251 held-out BraTS cases used for model selection; the
-# remainder is the clean test partition. See `brats_split_3way`.
+# Fraction of the 251 held-out BraTS cases used for model selection. The remaining
+# cases form the internal evaluation partition, which was also used during
+# earlier model development. See `brats_split_3way`.
 BRATS_VAL_FRAC_OF_HELDOUT = 0.5
 SEED = 42
 
@@ -50,7 +51,7 @@ def brats_split_3way(
     """Three-way BraTS 2021 partition: 1,000 training, 126 validation and 125 test cases (seed 42).
 
     The 251 cases held out by `brats_split` are divided into validation (checkpoint and model selection,
-    post-processing selection) and test (scored only for reporting).
+    post-processing selection) and the internal test partition, which was also used during model development.
     """
     train_ids, heldout = brats_split(data_root, train_frac=train_frac, seed=seed)
 

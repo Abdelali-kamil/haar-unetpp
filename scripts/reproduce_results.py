@@ -104,7 +104,7 @@ def main():
                 ix = np.abs(x[:, 8] - np.quantile(x[:, 8], q)).argsort()[:10]; z = h[ix] - np.median(h, 0)
                 picks[str(q)] = ids[ix[np.abs(z).sum(1).argmin()]]
             R["fig5_cases"] = picks; print("Fig. 5 cases:", picks)
-    # ---------------- ablation (Table 1, Fig. 4, sensitivity) ----------------
+    # ---------------- ablation (Table 1, Fig. 3, sensitivity) ----------------
     emp = pd.read_csv(RES / "sensitivity/ds007045_reference_et_empty.csv", index_col=0).et_empty
     R["ablation"] = {}
     for ep, f in (("heldout_fold0", "heldout_fold0_mean_dice_per_case.csv"), ("ds007045", "ds007045_mean_dice_per_case.csv")):

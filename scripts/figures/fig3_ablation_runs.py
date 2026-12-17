@@ -1,6 +1,6 @@
-"""Figure 4: run-level view of the downsampling ablation (three training runs per variant; open square = seed-42
+"""Figure 3: run-level view of the downsampling ablation (three training runs per variant; open square = seed-42
 Haar run, which was also used for recipe selection). Reads results/ablation/run_means.csv.
-Usage: python scripts/figures/fig4_ablation_runs.py OUT.pdf"""
+Usage: python scripts/figures/fig3_ablation_runs.py OUT.pdf"""
 import sys, numpy as np, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Liberation Sans", "Nimbus Sans", "Arial"], "font.size": 8,

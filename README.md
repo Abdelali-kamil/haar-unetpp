@@ -7,7 +7,7 @@ Code and per-case results for the paper
 
 The network is a five-level 3D U-Net++ in which every encoder downsampling step is an all-band 3D Haar discrete wavelet
 transform (DWT). It is compared with eight published methods retrained on the same 1,000 BraTS 2021 cases. It is
-evaluated on a 125-case BraTS 2021 test set and on an independent cohort of 363 glioblastomas (OpenNeuro ds007045).
+evaluated on a 125-case internal BraTS 2021 test set, also used during model development, and on an independent cohort of 363 glioblastomas (OpenNeuro ds007045).
 A matched-control ablation compares the Haar DWT with lossless space-to-depth and with max-pooling plus a learned
 projection, each trained several times.
 
@@ -40,8 +40,8 @@ pip install -r requirements.txt
 ```bash
 python scripts/reproduce_results.py      # Tables 1-3, significance tests, intervals, sensitivity analyses
 pytest tests/                            # checks every table value against the paper
-python scripts/figures/fig3_boxplots.py outputs/fig3.pdf
-python scripts/figures/fig4_ablation_runs.py outputs/fig4.pdf
+python scripts/figures/fig3_ablation_runs.py outputs/fig3.pdf
+python scripts/figures/fig4_boxplots.py outputs/fig4.pdf
 python scripts/efficiency.py             # 33.96 M parameters, ~2,486 GFLOPs per 128^3 forward pass
 ```
 

@@ -4,4 +4,4 @@ SwinUNETR/BRATS21), licensed under the Apache License 2.0 (https://www.apache.or
 
 Modifications: main.py (--model_name to select the network), models_extra3.py (SegResNet, UNETR and 3D U-Net built
 from the authors' implementations), trainer.py (boolean masks converted to float targets), jsons/ (our fixed
-1,000/126 BraTS 2021 data list). The Swin UNETR baseline uses the unmodified network and recipe.
+1,000/126 BraTS 2021 data list), requirements.txt (the package versions used in our experiments). The Swin UNETR baseline uses the unmodified network and recipe.

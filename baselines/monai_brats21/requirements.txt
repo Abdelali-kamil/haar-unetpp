@@ -1,5 +1,6 @@
-git+https://github.com/Project-MONAI/MONAI.git@07de215c
-nibabel==3.1.1
-tqdm==4.59.0
-einops==0.4.1
-tensorboardX==2.1
+# Modified by the authors of haar-unetpp: the versions used for our MONAI baselines (Python 3.10, PyTorch 2.12 with CUDA 12.8).
+monai==1.6.0
+einops==0.8.2
+nibabel==5.4.2
+tqdm==4.68.2
+tensorboardX==2.6.5

@@ -1,0 +1,22 @@
+{
+ "description": "Training-recipe comparison on the 200 held-out cases of the first fold (averaged weights, 8-flip TTA, threshold 0.5, no post-processing). Gains are relative to the batch-normalisation/AdamW recipe with 95% paired bootstrap intervals.",
+ "mean_dice": {
+  "batchnorm_adamw": 0.8841852588933935,
+  "henry_recipe_adopted": 0.9006749010400958,
+  "bce_batch_dice": 0.8929284593691144
+ },
+ "gain_vs_batchnorm_adamw": {
+  "henry_recipe_adopted": {
+   "gain": 0.016489642146702347,
+   "lo": 0.009146933521828283,
+   "hi": 0.02610597042980208,
+   "higher_on": 150
+  },
+  "bce_batch_dice": {
+   "gain": 0.008743200475720745,
+   "lo": -0.001544584524973494,
+   "hi": 0.0211137839649932,
+   "higher_on": 130
+  }
+ }
+}

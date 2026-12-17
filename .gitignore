@@ -1,0 +1,11 @@
+/data/
+/checkpoints/
+/outputs/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.nii.gz
+*.npz
+*.pth
+*.pt
+*.ckpt

@@ -1,0 +1,946 @@
+{
+ "table2_brats2021": {
+  "3D U-Net": [
+   {
+    "value": "0.8321",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.8583",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.8956",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.8620",
+    "mark": "",
+    "dagger": true
+   },
+   {
+    "value": "12.45",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "11.72",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "6.64",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "10.27",
+    "mark": "",
+    "dagger": false
+   }
+  ],
+  "SegResNet": [
+   {
+    "value": "0.8709",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9171",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9270",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9050",
+    "mark": "",
+    "dagger": true
+   },
+   {
+    "value": "5.89",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "3.92",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "3.74",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "4.52",
+    "mark": "",
+    "dagger": false
+   }
+  ],
+  "Henry et al.": [
+   {
+    "value": "0.8809",
+    "mark": "second",
+    "dagger": false
+   },
+   {
+    "value": "0.9141",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9310",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9087",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "2.51",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "3.89",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "3.56",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "3.32",
+    "mark": "best",
+    "dagger": false
+   }
+  ],
+  "nnU-Net": [
+   {
+    "value": "0.8808",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9178",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9316",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9101",
+    "mark": "second",
+    "dagger": false
+   },
+   {
+    "value": "5.29",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "3.00",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "3.19",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "3.83",
+    "mark": "second",
+    "dagger": false
+   }
+  ],
+  "TransBTS": [
+   {
+    "value": "0.8699",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.8971",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9204",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.8958",
+    "mark": "",
+    "dagger": true
+   },
+   {
+    "value": "8.56",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "7.60",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "3.87",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "6.68",
+    "mark": "",
+    "dagger": false
+   }
+  ],
+  "UNETR": [
+   {
+    "value": "0.8511",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.8766",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9142",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.8807",
+    "mark": "",
+    "dagger": true
+   },
+   {
+    "value": "8.01",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "6.12",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "4.86",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "6.33",
+    "mark": "",
+    "dagger": false
+   }
+  ],
+  "Swin UNETR": [
+   {
+    "value": "0.8756",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9077",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9252",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9028",
+    "mark": "",
+    "dagger": true
+   },
+   {
+    "value": "6.11",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "4.89",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "4.15",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "5.05",
+    "mark": "",
+    "dagger": false
+   }
+  ],
+  "nnFormer": [
+   {
+    "value": "0.8716",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9197",
+    "mark": "second",
+    "dagger": false
+   },
+   {
+    "value": "0.9332",
+    "mark": "second",
+    "dagger": false
+   },
+   {
+    "value": "0.9082",
+    "mark": "",
+    "dagger": true
+   },
+   {
+    "value": "5.25",
+    "mark": "second",
+    "dagger": false
+   },
+   {
+    "value": "3.20",
+    "mark": "second",
+    "dagger": false
+   },
+   {
+    "value": "3.52",
+    "mark": "second",
+    "dagger": false
+   },
+   {
+    "value": "3.99",
+    "mark": "",
+    "dagger": false
+   }
+  ],
+  "Haar U-Net++ (ours)": [
+   {
+    "value": "0.8827",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "0.9212",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "0.9347",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "0.9128",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "5.77",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "4.07",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "3.67",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "4.50",
+    "mark": "",
+    "dagger": false
+   }
+  ]
+ },
+ "table3_ds007045": {
+  "3D U-Net": [
+   {
+    "value": "0.8698",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.8724",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.8985",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.8802",
+    "mark": "",
+    "dagger": true
+   },
+   {
+    "value": "10.04",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "14.64",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "9.69",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "11.46",
+    "mark": "",
+    "dagger": false
+   }
+  ],
+  "SegResNet": [
+   {
+    "value": "0.9006",
+    "mark": "second",
+    "dagger": false
+   },
+   {
+    "value": "0.9060",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9253",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9106",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "8.75",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "15.79",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "5.02",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "9.85",
+    "mark": "",
+    "dagger": false
+   }
+  ],
+  "Henry et al.": [
+   {
+    "value": "0.8940",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9110",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9166",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9072",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "4.76",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "10.56",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "5.75",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "7.02",
+    "mark": "best",
+    "dagger": false
+   }
+  ],
+  "nnU-Net": [
+   {
+    "value": "0.9000",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9127",
+    "mark": "second",
+    "dagger": false
+   },
+   {
+    "value": "0.9292",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "0.9140",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "7.47",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "11.78",
+    "mark": "second",
+    "dagger": false
+   },
+   {
+    "value": "4.97",
+    "mark": "second",
+    "dagger": false
+   },
+   {
+    "value": "8.07",
+    "mark": "second",
+    "dagger": false
+   }
+  ],
+  "TransBTS": [
+   {
+    "value": "0.8941",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9041",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9228",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9070",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "7.89",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "13.38",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "5.23",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "8.83",
+    "mark": "",
+    "dagger": false
+   }
+  ],
+  "UNETR": [
+   {
+    "value": "0.8704",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.8778",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.8998",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.8826",
+    "mark": "",
+    "dagger": true
+   },
+   {
+    "value": "8.68",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "14.37",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "9.06",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "10.71",
+    "mark": "",
+    "dagger": false
+   }
+  ],
+  "Swin UNETR": [
+   {
+    "value": "0.8935",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9130",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "0.9251",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9105",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "10.22",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "13.04",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "5.85",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "9.71",
+    "mark": "",
+    "dagger": false
+   }
+  ],
+  "nnFormer": [
+   {
+    "value": "0.8979",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9084",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9221",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9094",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "8.77",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "12.80",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "5.43",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "9.00",
+    "mark": "",
+    "dagger": false
+   }
+  ],
+  "Haar U-Net++ (ours)": [
+   {
+    "value": "0.9044",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "0.9040",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9288",
+    "mark": "second",
+    "dagger": false
+   },
+   {
+    "value": "0.9124",
+    "mark": "second",
+    "dagger": false
+   },
+   {
+    "value": "5.72",
+    "mark": "second",
+    "dagger": false
+   },
+   {
+    "value": "14.76",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "4.91",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "8.46",
+    "mark": "",
+    "dagger": false
+   }
+  ],
+  "nnU-Net, five-fold": [
+   {
+    "value": "0.9007",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9111",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "0.9312",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "0.9143",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "7.50",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "12.76",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "4.57",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "8.28",
+    "mark": "best",
+    "dagger": false
+   }
+  ],
+  "Haar U-Net++, five-fold": [
+   {
+    "value": "0.9049",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "0.9057",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9293",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "0.9133",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "6.62",
+    "mark": "best",
+    "dagger": false
+   },
+   {
+    "value": "14.97",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "5.08",
+    "mark": "",
+    "dagger": false
+   },
+   {
+    "value": "8.89",
+    "mark": "",
+    "dagger": false
+   }
+  ]
+ },
+ "table1": {
+  "Max-pool + projection": {
+   "heldout": [
+    "0.9035",
+    "0.0030"
+   ],
+   "ds007045": [
+    "0.9135",
+    "0.0014"
+   ]
+  },
+  "Space-to-depth": {
+   "heldout": [
+    "0.9014",
+    "0.0010"
+   ],
+   "ds007045": [
+    "0.9114",
+    "0.0038"
+   ]
+  },
+  "3D Haar DWT (ours)": {
+   "heldout": [
+    "0.9019",
+    "0.0016"
+   ],
+   "ds007045": [
+    "0.9121",
+    "0.0011"
+   ]
+  },
+  "DWT $-$ max-pool": [
+   "-0.0017",
+   "-0.0055",
+   "+0.0018",
+   "-0.0014",
+   "-0.0049",
+   "+0.0017"
+  ],
+  "DWT $-$ space-to-depth": [
+   "+0.0005",
+   "-0.0023",
+   "+0.0036",
+   "+0.0007",
+   "-0.0014",
+   "+0.0028"
+  ]
+ },
+ "text": {
+  "brats_ours_mean_ci": "0.913 [0.895, 0.928]",
+  "ds007045_ours_mean_ci": "0.912 [0.899, 0.923]",
+  "ds007045_ours_minus_nnunet": "-0.0016 [-0.0072, +0.0039]",
+  "ds007045_hodges_lehmann": "+0.0011 [+0.0003, +0.0020]",
+  "fivefold_ours_minus_nnunet": "-0.0010 [-0.0071, +0.0050]",
+  "fivefold_wilcoxon_p": "0.29",
+  "fivefold_significant_vs": [
+   "Henry et al.",
+   "UNETR",
+   "3D U-Net"
+  ],
+  "seed42_excluded_heldout": [
+   "-0.00277 [-0.00615, +0.00005]",
+   "+0.00083 [-0.00216, +0.00420]"
+  ],
+  "six_runs_heldout_means": [
+   "0.9017",
+   "0.9040",
+   "0.9019"
+  ],
+  "six_runs_ds007045_means": [
+   "0.9124",
+   "0.9130",
+   "0.9115"
+  ],
+  "six_runs_contrasts": [
+   "-0.0023 [-0.0063, +0.0010]",
+   "-0.0002 [-0.0030, +0.0024]",
+   "-0.0006 [-0.0028, +0.0015]",
+   "+0.0010 [-0.0008, +0.0027]"
+  ],
+  "et_nonempty_three_run_dwt_minus_s2d": "+0.0016 [+0.00003, +0.0034]",
+  "plain_inference_means": {
+   "ds007045": "0.9069",
+   "brats2021_test": "0.9132"
+  },
+  "undefined_hd95": {
+   "ours": 14,
+   "nnunet": 13
+  },
+  "hd95_gap_and_penalty": [
+   "0.39",
+   "0.34"
+  ],
+  "fig5_cases": {
+   "0.25": "sub-BO104",
+   "0.5": "sub-JS04",
+   "0.75": "sub-FO08"
+  },
+  "recipe_gain": "+0.016 [+0.009, +0.026]"
+ }
+}

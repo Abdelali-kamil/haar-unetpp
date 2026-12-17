@@ -1,0 +1,12 @@
+Henry et al. baseline (open_brats2020 @ e5f98961328a5478ad8ade939f623d1a3bb23786; Ranger @ c82a30460684c7301086d84185a1927b1c256afa)
+
+The authors' code is not redistributed here. We ran the authors' code
+on our split with their default training recipe (final model: the authors' SWA weights) and made one
+correction to the inference code before any test-set scoring:
+
+- src/inference.py, TTA branch: the padded crop AND the uncropped volume were both appended to the list of predictions,
+  which made torch.stack fail with a size mismatch on every case. The extra append was removed; the TTA itself is unchanged.
+
+Two operational fixes to the authors' shell scripts did not affect results: the evaluation script read a different
+run-directory variable than the training script wrote, and Windows line endings in the split file had to be removed
+(tr -d '\r') before selecting the validation cases.

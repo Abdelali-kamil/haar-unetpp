@@ -1,0 +1,22 @@
+{
+ "single_network_validation": {
+  "n_cases": 126,
+  "choice": [
+   "components",
+   1,
+   100
+  ],
+  "top_mean_dice": 0.9145813572827836,
+  "none_mean_dice": 0.9128198856566355
+ },
+ "five_fold_out_of_fold": {
+  "n_cases": 1000,
+  "choice": [
+   "components",
+   1,
+   500
+  ],
+  "top_mean_dice": 0.9107110480106687,
+  "none_mean_dice": 0.9072526639728258
+ }
+}

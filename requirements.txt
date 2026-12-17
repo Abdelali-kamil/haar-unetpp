@@ -1,0 +1,11 @@
+# Tested with Python 3.10 and the versions below (results in the paper: PyTorch 2.12.0.dev20260407+cu128 on an
+# NVIDIA GeForce RTX 5090). Any recent PyTorch release with CUDA support should work; install torch first
+# following https://pytorch.org for your CUDA version.
+torch>=2.4
+numpy==2.2.5
+scipy==1.15.3
+pandas==2.2.3
+nibabel==5.4.2
+SimpleITK==2.5.5
+matplotlib==3.10.9
+pytest==9.1.1

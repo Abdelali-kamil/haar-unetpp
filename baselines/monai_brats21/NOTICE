@@ -1,0 +1,7 @@
+This folder is a modified copy of the BRATS21 pipeline of Project-MONAI/research-contributions
+(https://github.com/Project-MONAI/research-contributions, commit 21ed8e57c7256834d4fbaf19579ca25ad3d135ee,
+SwinUNETR/BRATS21), licensed under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+
+Modifications: main.py (--model_name to select the network), models_extra3.py (SegResNet, UNETR and 3D U-Net built
+from the authors' implementations), trainer.py (boolean masks converted to float targets), jsons/ (our fixed
+1,000/126 BraTS 2021 data list). The Swin UNETR baseline uses the unmodified network and recipe.

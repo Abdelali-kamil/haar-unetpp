@@ -3,8 +3,8 @@
 Code and per-case results for the paper
 
 > **Haar U-Net++: A 3D Wavelet Network for Brain Tumour Segmentation on BraTS 2021 and an Independent Glioblastoma Cohort**
-> Kamil Abdelali, Hui Jin, Ruiquan Ge. Hangzhou Dianzi University.
-> Corresponding author: Kamil Abdelali (kamilabdelali20@gmail.com).
+> Abdelali Kamil, Hui Jin, Ruiquan Ge. Hangzhou Dianzi University.
+> Corresponding author: Abdelali Kamil (kamilabdelali20@gmail.com).
 
 The network is a five-level 3D U-Net++ in which every encoder downsampling step is an all-band 3D Haar discrete wavelet
 transform (DWT). It is compared with eight published methods retrained on the same 1,000 BraTS 2021 cases. It is

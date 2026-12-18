@@ -83,10 +83,6 @@ def main():
         R[name] = dict(table=t.round(6).reset_index().to_dict("records"), marks=marks(t).reset_index().to_dict("records"),
                        ours_mean_ci_2000=[float(x[:, 8].mean()), float(lo), float(hi)],
                        comparisons={LABEL[k]: c for k, c in zip(METHODS, cmp)})
-        if folder == "brats2021_test":
-            # Figure 5 cases: the test cases whose mean Dice is closest to the 25th, 50th and 75th percentiles (fixed rule)
-            m = pd.Series(x[:, 8], index=ds[0].index)
-            R["fig5_cases"] = {str(q): (m - m.quantile(q)).abs().idxmin() for q in (.25, .5, .75)}; print("Fig. 5 cases:", R["fig5_cases"])
         if folder == "ds007045":
             # ET Dice on the cases with reference ET (the 14 cases without reference ET score 1 or 0)
             et = np.stack([d.Dice_ET.values for d in ds], 1); e = emp.loc[ds[0].index].values; pos = et[~e].mean(0)

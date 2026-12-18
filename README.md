@@ -17,7 +17,7 @@ projection, each trained several times.
 | Folder | Contents |
 |---|---|
 | `brats_gbm/` | network (`model.py`), data loading and augmentation (`data/`), sliding-window inference with 8-flip TTA, post-processing, Dice/HD95 metrics and post-processing selection (`eval/`), data paths (`paths.py`) |
-| `scripts/` | training (`train_brats.py`, `train_swa.py`), inference (`evaluate_brats.py`, `predict_external.py`), post-processing selection and scoring, Grad-CAM, efficiency, statistics (`reproduce_results.py`), figures, external-cohort download/staging/overlap screen (`data/`) |
+| `scripts/` | training (`train_brats.py`, `train_swa.py`), inference (`evaluate_brats.py`, `predict_external.py`), post-processing selection and scoring, efficiency, statistics (`reproduce_results.py`), figures, external-cohort download/staging/overlap screen (`data/`) |
 | `configs/` | the exact commands of every experiment (single network, ablation, recipe comparison) |
 | `splits/` | fixed case lists: BraTS 2021 train/validation/test (1,000/126/125), the 800/200 ablation split of the training cases, and the 363 ds007045 cases |
 | `results/` | per-case Dice and HD95 of every method on both test sets, ablation runs, sensitivity inputs, selected post-processing settings |
@@ -87,22 +87,6 @@ Inference: 128^3 windows, stride 64, Gaussian blending, 8-flip TTA, threshold 0.
 within WT, removal of six-connected components smaller than 5/20/50 voxels (ET/TC/WT; the largest is kept if all are
 smaller), and relabelling of small ET volumes; the setting is selected on the 126 validation cases
 (`scripts/select_postprocessing.py`; ET minimum 100 voxels).
-
-## Grad-CAM (Figure 5)
-
-```bash
-export SINGLE_NET_CKPT=checkpoints/single_network/single_network_swa_final.pth   # trained network
-export SINGLE_NET_PROBS=outputs/single_network/test/probs                        # BraTS 2021 test probabilities (configs/evaluate_single_network.sh)
-python scripts/gradcam.py                  # Grad-CAM maps for the three Figure 5 cases (CPU)
-python scripts/figures/fig5_gradcam.py     # Figure 5 (re-checks every Dice against results/per_case)
-```
-
-Cases: the BraTS 2021 test cases whose mean Dice is closest to the 25th, 50th and 75th percentiles of the per-case mean
-Dice (BraTS2021_01249, BraTS2021_01400, BraTS2021_00046). Grad-CAM is computed at the last decoder node x^{0,4} (input
-resolution) on one 128^3 window centred on the predicted whole tumour, without TTA or post-processing. For each region the
-target is the sum of its logits over voxels with probability > 0.5, the channel weights are the spatially averaged
-gradients, the weighted sum is rectified, and each map is divided by its maximum, so colours show relative contributions
-within a map, not across maps.
 
 ## Compared methods
 

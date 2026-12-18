@@ -47,7 +47,6 @@ def test_text_values(R):
     assert ci(d["ours_minus_nnunet_hodges_lehmann"]) == T["ds007045_hodges_lehmann"]
     assert d["undefined_hd95"] == {"Haar U-Net++ (ours)": 14, "nnU-Net": 13}
     assert [f"{d['mean_hd95_gap_to_nnunet']:.2f}", f"{d['net_penalty_contribution']:.2f}"] == T["hd95_gap_and_penalty"]
-    assert R["fig5_cases"] == T["fig5_cases"]
     assert {k: f"{v['mean']:.4f}" for k, v in R["plain_inference"].items()} == T["plain_inference_means"]
 
 

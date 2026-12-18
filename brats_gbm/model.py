@@ -39,7 +39,7 @@ def depth_to_space3d(y):
 
 # --- 2. Convolution Block ---
 def _norm(kind, ch):
-    """'batch' = the published model. 'instance' normalises each volume by its own
+    """'group' = the published model (GroupNorm). 'instance' normalises each volume by its own
     statistics (as nnU-Net does): no running statistics carried over from training,
     which matters at batch size 2 and under scanner shift."""
     if kind == "batch":
@@ -98,7 +98,7 @@ class WaveletUNetPlusPlus(nn.Module):
         returned during training only, so evaluation code needs no change.
         """
         super(WaveletUNetPlusPlus, self).__init__()
-        # base_filters=16 is the published width; larger values scale every stage.
+        # base_filters=24 is the published width; other values scale every stage.
         nb_filter = [base_filters * m for m in (1, 2, 4, 8, 16)]
         self.deep_supervision = deep_supervision
         if downsample not in ("maxpool_matched", "dwt3d", "maxpool3d_matched", "space_to_depth"):

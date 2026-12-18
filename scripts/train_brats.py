@@ -297,7 +297,7 @@ def main():
     parser.add_argument("--no-val", action="store_true", help="no VAL loader, no VAL evaluation, no best checkpoint")
     parser.add_argument("--loss", default="focal_dice", choices=("focal_dice", "bce_batchdice"))
     parser.add_argument("--optimizer", default="adamw", choices=("adamw", "ranger"))
-    parser.add_argument("--henry-swa", action="store_true", help="Henry et al.'s SWA after the main epochs (arm B)")
+    parser.add_argument("--henry-swa", action="store_true", help="Henry et al.'s snapshot averaging after the main epochs (adopted recipe)")
     parser.add_argument("--henry-swa-cycles", type=int, default=5)
     parser.add_argument("--henry-swa-epochs", type=int, default=30)
     parser.add_argument("--henry-swa-every", type=int, default=3)
@@ -682,7 +682,7 @@ def main():
 
 
 def henry_swa(args, model, criterion, ds_weights, train_loader, device, use_amp, run_config, pin_memory):
-    """Henry et al.'s SWA (src/train.py, WeightSWA). The average starts from the weights at the
+    """Henry et al.'s snapshot averaging (their src/train.py, WeightSWA). The average starts from the weights at the
     end of the main epochs; then `cycles` x `epochs`, each cycle with a fresh Adam at lr/2 and CosineAnnealingLR(T_max=epochs+10)
     stepped per epoch, adding the current weights to an equal-weight average every `every` epochs (1 + cycles*epochs/every
     snapshots). Parameters only are averaged (GroupNorm has no buffers). Resumable from <tag>_hswa_last.pth."""

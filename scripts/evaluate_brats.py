@@ -205,7 +205,8 @@ def main() -> None:
             prob_r = predict_oriented(np.ascontiguousarray(np.rot90(img, k=1, axes=(1, 2))))
             prob = (np.asarray(prob) + np.rot90(np.asarray(prob_r), k=-1, axes=(1, 2))) / 2.0
         if args.save_probs:
-            # float16 halves the footprint and costs nothing at threshold 0.5.
+            # float16 halves the footprint; values close to 0.5 can round across the threshold, so scores
+            # recomputed from these files can differ slightly from scores of the in-memory float32 maps.
             pdir = pathlib.Path(args.save_probs)
             pdir.mkdir(parents=True, exist_ok=True)
             np.savez_compressed(pdir / f"{case_id}.npz",

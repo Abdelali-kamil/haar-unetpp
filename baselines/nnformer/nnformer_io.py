@@ -5,7 +5,7 @@
 import os, sys, json, numpy as np, nibabel as nib
 CH = ("flair", "t1", "t1ce", "t2")
 def link_inputs(out, ids, root):
-    os.makedirs(out, exist_ok=True)
+    os.makedirs(out, exist_ok=True); root = os.path.abspath(root)  # absolute symlink targets
     for c in [l.strip() for l in open(ids) if l.strip()]:
         for i, m in enumerate(CH):
             d = f"{out}/{c}_{i:04d}.nii.gz"

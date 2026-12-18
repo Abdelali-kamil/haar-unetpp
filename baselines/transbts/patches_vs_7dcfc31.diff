@@ -1,6 +1,8 @@
+diff --git a/data/BraTS.py b/data/BraTS.py
+index 02bacd5..9ba2f0d 100644
 --- a/data/BraTS.py
 +++ b/data/BraTS.py
-@@ -8,6 +8,22 @@
+@@ -8,6 +8,22 @@ import pickle
  from scipy import ndimage
  
  
@@ -23,7 +25,7 @@
  def pkload(fname):
      with open(fname, 'rb') as f:
          return pickle.load(f)
-@@ -147,17 +163,17 @@
+@@ -147,17 +163,17 @@ class BraTS(Dataset):
      def __getitem__(self, item):
          path = self.paths[item]
          if self.mode == 'train':
@@ -44,9 +46,11 @@
              image = np.pad(image, ((0, 0), (0, 0), (0, 5), (0, 0)), mode='constant')
              image = np.ascontiguousarray(image.transpose(3, 0, 1, 2))
              image = torch.from_numpy(image).float()
+diff --git a/train.py b/train.py
+index ccefa28..3711491 100644
 --- a/train.py
 +++ b/train.py
-@@ -104,6 +104,10 @@
+@@ -104,6 +104,10 @@ parser.add_argument('--load', default=True, type=bool)
  
  parser.add_argument('--local_rank', default=0, type=int, help='node rank for distributed training')
  
@@ -57,7 +61,7 @@
  args = parser.parse_args()
  
  
-@@ -142,7 +146,7 @@
+@@ -142,7 +146,7 @@ def main_worker():
          if not os.path.exists(checkpoint_dir):
              os.makedirs(checkpoint_dir)
  
@@ -66,7 +70,7 @@
  
      writer = SummaryWriter()
  
-@@ -151,9 +155,14 @@
+@@ -151,9 +155,14 @@ def main_worker():
          checkpoint = torch.load(resume, map_location=lambda storage, loc: storage)
  
          model.load_state_dict(checkpoint['state_dict'])
@@ -81,7 +85,7 @@
      else:
          logging.info('re-training!!!')
  
-@@ -173,6 +182,7 @@
+@@ -173,6 +182,7 @@ def main_worker():
      start_time = time.time()
  
      torch.set_grad_enabled(True)
@@ -89,7 +93,7 @@
  
      for epoch in range(args.start_epoch, args.end_epoch):
          train_sampler.set_epoch(epoch)  # shuffle
-@@ -181,7 +191,8 @@
+@@ -181,7 +191,8 @@ def main_worker():
  
          for i, data in enumerate(train_loader):
  
@@ -99,7 +103,7 @@
  
              x, target = data
              x = x.cuda(args.local_rank, non_blocking=True)
-@@ -200,9 +211,12 @@
+@@ -200,9 +211,12 @@ def main_worker():
                  logging.info('Epoch: {}_Iter:{}  loss: {:.5f} || 1:{:.4f} | 2:{:.4f} | 3:{:.4f} ||'
                               .format(epoch, i, reduce_loss, reduce_loss1, reduce_loss2, reduce_loss3))
  
@@ -115,7 +119,7 @@
  
          end_epoch = time.time()
          if args.local_rank == 0:
-@@ -218,6 +232,9 @@
+@@ -218,6 +232,9 @@ def main_worker():
                  },
                      file_name)
  
@@ -125,9 +129,11 @@
              writer.add_scalar('lr:', optimizer.param_groups[0]['lr'], epoch)
              writer.add_scalar('loss:', reduce_loss, epoch)
              writer.add_scalar('loss1:', reduce_loss1, epoch)
+diff --git a/predict.py b/predict.py
+index 0c53cd6..79ce3c7 100644
 --- a/predict.py
 +++ b/predict.py
-@@ -200,7 +200,7 @@
+@@ -200,7 +200,7 @@ def validate_softmax(
              if save_format == 'nii':
                  # raise NotImplementedError
                  oname = os.path.join(savepath, name + '.nii.gz')
@@ -136,7 +142,7 @@
  
                  seg_img[np.where(output == 1)] = 1
                  seg_img[np.where(output == 2)] = 2
-@@ -209,7 +209,8 @@
+@@ -209,7 +209,8 @@ def validate_softmax(
                      print('1:', np.sum(seg_img == 1), ' | 2:', np.sum(seg_img == 2), ' | 4:', np.sum(seg_img == 4))
                      print('WT:', np.sum((seg_img == 1) | (seg_img == 2) | (seg_img == 4)), ' | TC:',
                            np.sum((seg_img == 1) | (seg_img == 4)), ' | ET:', np.sum(seg_img == 4))
@@ -146,15 +152,17 @@
                  print('Successfully save {}'.format(oname))
  
                  if snapshot:
-@@ -231,4 +232,4 @@
+@@ -231,4 +232,4 @@ def validate_softmax(
                          imageio.imwrite(os.path.join(visual, name, str(frame)+'.png'), Snapshot_img[:, :, :, frame])
  
  
 -    print('runtimes:', sum(runtimes)/len(runtimes))
 +    print('runtimes:', sum(runtimes)/len(runtimes) if runtimes else 'n/a (TTA)')  # ZeroDivision with TTA
+diff --git a/test.py b/test.py
+index b32c3c0..7259c75 100644
 --- a/test.py
 +++ b/test.py
-@@ -85,7 +85,7 @@
+@@ -85,7 +85,7 @@ def main():
          args.start_epoch = checkpoint['epoch']
          print('Successfully load checkpoint {}'.format(os.path.join(args.experiment+args.test_date, args.test_file)))
      else:

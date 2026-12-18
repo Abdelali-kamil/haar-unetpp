@@ -4,7 +4,8 @@ imagesTs = TEST (125), never preprocessed or seen in training. Channels in the a
 (symlinks to the original files). Labels in the authors' convention: 1 edema, 2 non-enhancing/necrotic core, 3 enhancing
 (BraTS 2021: 2 ED -> 1, 1 NCR -> 2, 4 ET -> 3)."""
 import os, json, numpy as np, nibabel as nib
-D = os.environ.get("BRATS2021_DIR", "data/BraTS2021"); X = os.environ.get("NNFORMER_WORK", "nnformer_work")  # X must contain split_fixed.json
+D = os.path.abspath(os.environ.get("BRATS2021_DIR", "data/BraTS2021"))  # absolute: the symlinks below point here
+X = os.environ.get("NNFORMER_WORK", "nnformer_work")  # X must contain split_fixed.json
 R = f"{X}/DATASET/nnFormer_raw/nnFormer_raw_data/Task003_tumor"
 sp = json.load(open(f"{X}/split_fixed.json")); test = [l.strip() for l in open(os.environ.get("TEST_IDS", "splits/brats2021_test.txt")) if l.strip()]
 for sub in ("imagesTr", "labelsTr", "imagesTs"): os.makedirs(f"{R}/{sub}", exist_ok=True)

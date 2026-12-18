@@ -82,7 +82,7 @@ Preprocessing (per-sequence clipping at the 1st and 99th percentiles of positive
 Training recipe (adapted from Henry et al.): group normalisation, Ranger, batch size 1, gradient clipping 2.0, learning
 rate 1e-4 with a constant-then-cosine schedule for 200 epochs, then five 30-epoch cycles (fresh Adam at 5e-5, cosine
 annealing) and an equal average of 51 snapshots. Loss: focal binary cross-entropy + soft Dice on four deep-supervision
-heads (weights 0.25, 0.5, 0.75, 1). The final weight-averaged weights are used (no validation-based checkpoint selection).
+heads (weights 0.25, 0.5, 0.75, 1). The final snapshot-averaged parameters are used (no validation-based checkpoint selection).
 Inference: 128^3 windows, stride 64, Gaussian blending, 8-flip TTA, threshold 0.5. Post-processing: nesting ET within TC
 within WT, removal of six-connected components smaller than 5/20/50 voxels (ET/TC/WT; the largest is kept if all are
 smaller), and relabelling of small ET volumes; the setting is selected on the 126 validation cases

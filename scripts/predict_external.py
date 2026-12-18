@@ -7,7 +7,7 @@ probability map per case (<out>/probs/<case>.npz, key "prob", channels ET/TC/WT)
 with --prob-dtype float32 (ablation runs, whose external scores were computed from float32 probabilities). Post-processing
 and scoring are separate: scripts/score_probabilities.py.
 Usage: python scripts/predict_external.py CHECKPOINT OUT_DIR [--cases-csv $DS007045_DIR/cases.csv] [--prob-dtype float32]"""
-import sys, argparse, pathlib, numpy as np, nibabel as nib, pandas as pd, torch
+import sys, argparse, pathlib, zipfile, numpy as np, nibabel as nib, pandas as pd, torch
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 from brats_gbm.data.image import irm_min_max_preprocess, zscore_normalise   # noqa: E402
 from brats_gbm.eval.inference import sliding_window_predict                  # noqa: E402
@@ -36,11 +36,19 @@ model = WaveletUNetPlusPlus(in_channels=4, n_classes=3, downsample=_down, deep_s
 sd = next((ck[k] for k in ("model_state", "model_state_dict", "state_dict") if k in ck), ck) if isinstance(ck, dict) else ck
 model.load_state_dict(sd, strict=True); model.eval()
 
+def stored_dtype(f):   # dtype of the saved "prob" array, read from the .npy header only
+    with zipfile.ZipFile(f) as z, z.open("prob.npy") as h:
+        major, _ = np.lib.format.read_magic(h)
+        return (np.lib.format.read_array_header_1_0 if major == 1 else np.lib.format.read_array_header_2_0)(h)[2]
+
 cases = pd.read_csv(args.cases_csv)
 with torch.no_grad():
     for i, r in enumerate(cases.itertuples(), 1):
         f = OUT / "probs" / f"{r.case}.npz"
-        if f.exists(): continue
+        if f.exists():   # reuse a saved map only if it has the requested precision
+            if stored_dtype(f) != np.dtype(args.prob_dtype):
+                sys.exit(f"{f} holds {stored_dtype(f)} probabilities, but --prob-dtype {args.prob_dtype} was requested; use a new OUT_DIR")
+            continue
         img = np.stack([NORMALISER(nib.load(p).get_fdata().astype(np.float32)) for p in (r.t1n, r.t1c, r.t2w, r.t2f)])
         prob_s = sliding_window_predict(model, np.ascontiguousarray(img.transpose(0, 3, 2, 1)), DEVICE, use_tta=True, step_size=(STEP,) * 3)
         prob = np.ascontiguousarray(np.asarray(prob_s).transpose(0, 3, 2, 1))

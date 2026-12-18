@@ -18,6 +18,27 @@ methods is not redistributed here. Clone each repository at the pinned commit an
 
 `monai_brats21/` is a modified copy of the MONAI research-contributions BRATS21 pipeline (Apache-2.0, see its README).
 
+## Applying our changes (TransBTS, nnFormer)
+
+```bash
+HU=/absolute/path/to/haar-unetpp
+git clone https://github.com/Wenxuan-1119/TransBTS.git && cd TransBTS && git checkout 7dcfc31
+git apply $HU/baselines/transbts/patches_vs_7dcfc31.diff        # keeps the CRLF line endings of the upstream files
+cd .. && git clone https://github.com/282857341/nnFormer.git && cd nnFormer && git checkout d48aaeb
+git apply $HU/baselines/nnformer/patches_vs_d48aaeb.diff && pip install -e .
+```
+
+nnFormer reads its folders from environment variables; set them to absolute paths, then convert the data from the
+haar-unetpp folder:
+
+```bash
+export NNFORMER_WORK=/absolute/path/to/nnformer_work               # copy baselines/nnformer/split_fixed.json here
+export nnFormer_raw_data_base=$NNFORMER_WORK/DATASET/nnFormer_raw nnFormer_preprocessed=$NNFORMER_WORK/DATASET/nnFormer_preprocessed
+export RESULTS_FOLDER=$NNFORMER_WORK/DATASET/nnFormer_trained_models NNFORMER_FIXED_SPLIT=$NNFORMER_WORK/split_fixed.json
+export BRATS2021_DIR=/absolute/path/to/BraTS2021
+cd $HU && python baselines/nnformer/convert_to_nnformer.py
+```
+
 ## Scoring the compared methods
 
 ```bash

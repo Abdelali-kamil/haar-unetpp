@@ -3,9 +3,10 @@
 
 Inference as for BraTS 2021: architecture and input normalisation read from the checkpoint; inputs (t1, t1ce, t2, flair)
 in the BraTS array order (sitk axis order); Gaussian-blended 128^3 sliding windows with stride 64; 8-flip TTA. Writes one
-float16 probability map per case (<out>/probs/<case>.npz, key "prob", channels ET/TC/WT). Post-processing and scoring are
-separate: scripts/score_probabilities.py.
-Usage: python scripts/predict_external.py CHECKPOINT OUT_DIR [--cases-csv $DS007045_DIR/cases.csv]"""
+probability map per case (<out>/probs/<case>.npz, key "prob", channels ET/TC/WT): float16 by default (single network), float32
+with --prob-dtype float32 (ablation runs, whose external scores were computed from float32 probabilities). Post-processing
+and scoring are separate: scripts/score_probabilities.py.
+Usage: python scripts/predict_external.py CHECKPOINT OUT_DIR [--cases-csv $DS007045_DIR/cases.csv] [--prob-dtype float32]"""
 import sys, argparse, pathlib, numpy as np, nibabel as nib, pandas as pd, torch
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 from brats_gbm.data.image import irm_min_max_preprocess, zscore_normalise   # noqa: E402
@@ -15,6 +16,7 @@ from brats_gbm.paths import DS007045_DIR                                    # no
 
 ap = argparse.ArgumentParser(); ap.add_argument("ckpt"); ap.add_argument("out")
 ap.add_argument("--cases-csv", default=str(DS007045_DIR / "cases.csv")); ap.add_argument("--device", default="cuda")
+ap.add_argument("--prob-dtype", default="float16", choices=("float16", "float32"), help="storage precision of the saved probabilities")
 args = ap.parse_args(); ckpt = args.ckpt
 DEVICE = torch.device(args.device); STEP = 64
 OUT = pathlib.Path(args.out); (OUT / "probs").mkdir(parents=True, exist_ok=True)
@@ -42,6 +44,5 @@ with torch.no_grad():
         img = np.stack([NORMALISER(nib.load(p).get_fdata().astype(np.float32)) for p in (r.t1n, r.t1c, r.t2w, r.t2f)])
         prob_s = sliding_window_predict(model, np.ascontiguousarray(img.transpose(0, 3, 2, 1)), DEVICE, use_tta=True, step_size=(STEP,) * 3)
         prob = np.ascontiguousarray(np.asarray(prob_s).transpose(0, 3, 2, 1))
-        p16 = np.asarray(prob, dtype=np.float16)
-        np.savez_compressed(f, prob=p16)
+        np.savez_compressed(f, prob=np.asarray(prob, dtype=np.float16 if args.prob_dtype == "float16" else np.float32))
         print(f"  [{i}/{len(cases)}] {r.case}", flush=True)

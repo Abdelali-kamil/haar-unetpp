@@ -9,7 +9,7 @@ Code and per-case results for the paper
 The network is a five-level 3D U-Net++ in which every encoder downsampling step is an all-band 3D Haar discrete wavelet
 transform (DWT). It is compared with eight published methods retrained on the same 1,000 BraTS 2021 cases. It is
 evaluated on a 125-case internal BraTS 2021 test set, also used during model development, and on an independent cohort of 363 glioblastomas (OpenNeuro ds007045).
-A matched-control ablation compares the Haar DWT with lossless space-to-depth and with max-pooling plus a learned
+An ablation study compares the Haar DWT with lossless space-to-depth and with max-pooling plus a learned
 projection, each trained several times.
 
 ## What is included
@@ -39,12 +39,15 @@ pip install -r requirements.txt
 ## Reproduce the paper's tables and statistics (CPU, no data needed)
 
 ```bash
-python scripts/reproduce_results.py      # Tables 1-3, significance tests, intervals, sensitivity analyses
+python scripts/reproduce_results.py      # Tables 1-2, ablation results, significance tests, intervals, sensitivity analyses
 pytest tests/                            # checks every table value against the paper
-python scripts/figures/fig3_ablation_runs.py outputs/fig3.pdf
-python scripts/figures/fig4_boxplots.py outputs/fig4.pdf
+python scripts/figures/fig4_boxplots.py outputs/fig3.pdf        # paper Fig. 3: per-case mean Dice
+python scripts/figures/fig3_ablation_runs.py outputs/fig4.pdf   # paper Fig. 4: ablation runs
 python scripts/efficiency.py             # 33.96 M parameters, ~2,486 GFLOPs per 128^3 forward pass
 ```
+
+`reproduce_results.py` prints the two comparison tables as `table2_brats2021` and `table3_ds007045`; these are
+Tables 1 and 2 of the paper. The ablation results are reported in the text of Sect. 4.5 and in Fig. 4.
 
 Statistics: 95% percentile bootstrap intervals over patients; paired mean differences with a two-sided Wilcoxon signed-rank
 test and Holm adjustment. A difference is called significant when its paired bootstrap interval for the mean excludes zero

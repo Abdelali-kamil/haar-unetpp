@@ -1,5 +1,5 @@
 {
- "table2_brats2021": {
+ "table1_brats2021_test": {
   "3D U-Net": [
    {
     "value": "0.8321",
@@ -379,7 +379,7 @@
    }
   ]
  },
- "table3_ds007045": {
+ "table2_ds007045": {
   "3D U-Net": [
    {
     "value": "0.8698",
@@ -759,7 +759,7 @@
    }
   ]
  },
- "table1": {
+ "ablation_three_runs": {
   "Max-pool + projection": {
    "heldout": [
     "0.9035",
@@ -790,7 +790,7 @@
     "0.0011"
    ]
   },
-  "DWT $-$ max-pool": [
+  "DWT minus max-pool": [
    "-0.0017",
    "-0.0055",
    "+0.0018",
@@ -798,7 +798,7 @@
    "-0.0049",
    "+0.0017"
   ],
-  "DWT $-$ space-to-depth": [
+  "DWT minus space-to-depth": [
    "+0.0005",
    "-0.0023",
    "+0.0036",

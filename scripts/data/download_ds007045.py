@@ -20,7 +20,7 @@ def listing():
         if not m: return out
         tok = m.group(1)
 def fetch(ks):
-    # curl, not urllib: on this server one curl connection reached ~1.3 MB/s while 12 urllib connections reached ~0.09 MB/s
+    # curl, not urllib: curl was much faster for this bucket
     k, s = ks; dst = os.path.join(ROOT, k); os.makedirs(os.path.dirname(dst), exist_ok=True)
     if os.path.exists(dst) and os.path.getsize(dst) == s: return k, "skip"
     tmp = dst + ".part"

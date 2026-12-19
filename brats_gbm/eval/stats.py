@@ -48,9 +48,9 @@ def paired_diff_ci(
 ) -> tuple[float, float, float]:
     """CI on mean(a) - mean(b) with cases resampled jointly.
 
-    Use this for before/after fine-tuning on the same patients: the paired
+    Use this for two methods or settings scored on the same patients: the paired
     resample keeps each patient's two scores together, so the interval
-    reflects the within-patient improvement rather than two independent means.
+    reflects the within-patient difference rather than two independent means.
     """
     df = pd.DataFrame({"a": pd.to_numeric(pd.Series(a), errors="coerce"),
                        "b": pd.to_numeric(pd.Series(b), errors="coerce")}).dropna()

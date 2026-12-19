@@ -13,7 +13,7 @@ RUNS = {_name[v]: {int(r.seed): (round(r.heldout, 4), round(r.ds007045, 4)) for 
         for v in ("maxpool_projection", "space_to_depth", "haar_dwt")}   # arm: {seed: (held-out 200, independent cohort 363)}
 TABLE1 = {"Max-pool + projection": ((0.9035, 0.0030), (0.9135, 0.0014)), "Space-to-depth": ((0.9014, 0.0010), (0.9114, 0.0038)),
           "3D Haar DWT (ours)": ((0.9019, 0.0016), (0.9121, 0.0011))}
-for arm, runs in RUNS.items():  # the per-run values reproduce Table 1 (mean and SD over three runs, 4 decimals)
+for arm, runs in RUNS.items():  # the per-run values reproduce the three-run means and SDs of Sect. 4.5 (4 decimals)
     for j in range(2):
         v = np.array([r[j] for r in runs.values()])
         assert (round(v.mean(), 4), round(v.std(ddof=1), 4)) == TABLE1[arm][j], (arm, j, v.mean(), v.std(ddof=1))
@@ -39,4 +39,4 @@ axes[0].set_xticks([0.900, 0.902, 0.904, 0.906]); axes[1].set_xticks([0.907, 0.9
 axes[1].set_yticklabels([]); axes[1].tick_params(axis="y", length=0)
 fig.subplots_adjust(left=0.155, right=0.885, wspace=0.34, bottom=0.24, top=0.87)
 fig.savefig(sys.argv[1])
-print("per-run values reproduce Table 1 means and SDs: True")
+print("per-run values reproduce the three-run means and SDs of Sect. 4.5: True")

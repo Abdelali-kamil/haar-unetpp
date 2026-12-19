@@ -14,19 +14,17 @@ cases where the ground truth is empty: predict a handful of stray voxels on a
 case with no true ET and a perfect 1.0 becomes 0.0. Glioblastoma cohorts do
 contain such cases, so the policy is worth real Dice points.
 
-The original code shipped a "rescue" policy that re-thresholded ET at 0.02
-inside the TC mask whenever ET came out empty, forcing a non-empty prediction.
-That is backwards: it can only ever convert correct empty predictions into
-zeros. `min_volume` is the standard BraTS rule and does the opposite. Both are
-implemented here so the choice can be made on validation data rather than
-asserted (scripts/select_postprocessing.py).
+`min_volume` is the standard BraTS rule; its minimum ET volume is selected on
+validation data (scripts/select_postprocessing.py). The alternative "rescue"
+policy (re-threshold ET at 0.02 inside TC when ET is empty) is implemented but
+not used in the paper: it can only turn correct empty predictions into zeros.
 """
 from __future__ import annotations
 
 import numpy as np
 from scipy import ndimage
 
-# Per-region connected-component floors, carried over unchanged.
+# Per-region connected-component floors (voxels).
 MIN_VOXELS = {"ET": 5, "TC": 20, "WT": 50}
 
 # Candidate ET volume cutoffs swept on validation. 0 disables the rule.

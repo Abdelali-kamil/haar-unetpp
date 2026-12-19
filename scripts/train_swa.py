@@ -61,7 +61,7 @@ def main():
     ap.add_argument("--num-workers", type=int, default=8)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--max-batches", type=int, default=0, help="smoke test only: stop each epoch after N batches")
-    # fold subset (with the fold assertions) and the arm's own loss.
+    # ablation-split subset (with the split assertions) and the arm's own loss.
     ap.add_argument("--train-ids", default=None)
     ap.add_argument("--oof-ids", default=None)
     ap.add_argument("--loss", default="focal_dice", choices=("focal_dice", "bce_batchdice"))
@@ -78,11 +78,11 @@ def main():
         tr3, va3, te3 = brats_split_3way(str(BRATS_DIR), seed=42)
         assert set(va3) == V and set(te3) == T and len(tr3) == 1000, "frozen split mismatch"
         ids = open(a.train_ids).read().split(); oof = open(a.oof_ids).read().split()
-        assert len(set(ids)) == len(ids) and len(set(oof)) == len(oof), "duplicate ids in the fold files"
-        assert not (set(ids) & set(oof)) and set(ids) | set(oof) == set(tr3), "fold files are not a partition of the 1,000"
-        assert not ((set(ids) | set(oof)) & (V | T)), "a VAL or TEST id is in the fold files"
+        assert len(set(ids)) == len(ids) and len(set(oof)) == len(oof), "duplicate ids in the split files"
+        assert not (set(ids) & set(oof)) and set(ids) | set(oof) == set(tr3), "split files are not a partition of the 1,000"
+        assert not ((set(ids) | set(oof)) & (V | T)), "a VAL or TEST id is in the split files"
         train_ds.datas = [d for d in train_ds.datas if d["id"] in set(ids)]
-        assert sorted(d["id"] for d in train_ds.datas) == sorted(ids), "fold subset not matched"
+        assert sorted(d["id"] for d in train_ds.datas) == sorted(ids), "training subset not matched"
     print(f"[INFO] train={len(train_ds)} (validation is not used by this script)", flush=True)
     loader = DataLoader(train_ds, batch_size=a.batch_size, shuffle=True, collate_fn=tb.custom_collate,
                         num_workers=a.num_workers, pin_memory=True, persistent_workers=a.num_workers > 0)

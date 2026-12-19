@@ -99,11 +99,10 @@ def sliding_window_predict(
 
 
 def average_probability_maps(maps: list[np.ndarray]) -> np.ndarray:
-    """Mean of several probability maps — the ensemble operator.
+    """Mean of several probability maps (a utility; the paper uses single networks only).
 
-    Averaging probabilities rather than binarised masks keeps the ensemble
-    differentiable with respect to the threshold, so the same threshold sweep
-    applies to single models and ensembles alike.
+    Averaging probabilities rather than binarised masks keeps the result
+    continuous, so the same threshold applies as for a single network.
     """
     if not maps:
         raise ValueError("no probability maps to average")

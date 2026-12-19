@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Matched-control ablation on the 800/200 ablation split: Haar DWT vs max-pooling + 1x1x1 projection vs space-to-depth.
+# Ablation study on the 800/200 ablation split: Haar DWT vs max-pooling + 1x1x1 projection vs space-to-depth.
 # Seeds 42, 1, 2 (three-run analysis); seeds 3, 4, 5 complete the six-run sensitivity analysis.
 source "$(dirname "$0")/common.sh"
 for D in dwt3d maxpool3d_matched space_to_depth; do

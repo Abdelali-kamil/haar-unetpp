@@ -28,19 +28,19 @@ def check_table(rows, marks, expected, sig=None):
             assert sig[r["method"]]["significant"] == e[3]["dagger"], r["method"]
 
 
-def test_table2_brats2021(R):
-    t = R["table2_brats2021"]; check_table(t["table"], t["marks"], EXP["table2_brats2021"], t["comparisons"])
+def test_table1_brats2021_test(R):
+    t = R["brats2021_test"]; check_table(t["table"], t["marks"], EXP["table1_brats2021_test"], t["comparisons"])
 
 
-def test_table3_ds007045(R):
-    t = R["table3_ds007045"]; check_table(t["table"], t["marks"], EXP["table3_ds007045"], t["comparisons"])
+def test_table2_ds007045(R):
+    t = R["ds007045"]; check_table(t["table"], t["marks"], EXP["table2_ds007045"], t["comparisons"])
     p = t["et_reference_positive"]; T = EXP["text"]["et_reference_positive"]
     assert [p["n_without_reference_et"], p["ours_left_empty"], p["n"]] == T["counts"]
     assert [f"{p['ours_mean']:.3f}", p["ranking"].index("Haar U-Net++ (ours)") + 1, p["ranking"][0], f"{p['means'][p['ranking'][0]]:.3f}"] == T["ours_rank_best"]
 
 
 def test_text_values(R):
-    T = EXP["text"]; b = R["table2_brats2021"]["ours_mean_ci_2000"]; d = R["table3_ds007045"]
+    T = EXP["text"]; b = R["brats2021_test"]["ours_mean_ci_2000"]; d = R["ds007045"]
     assert f"{b[0]:.3f} [{b[1]:.3f}, {b[2]:.3f}]" == T["brats_ours_mean_ci"]
     x = d["ours_mean_ci_2000"]; assert f"{x[0]:.3f} [{x[1]:.3f}, {x[2]:.3f}]" == T["ds007045_ours_mean_ci"]
     assert ci(d["ours_minus_nnunet_mean_ci"]) == T["ds007045_ours_minus_nnunet"]
@@ -51,11 +51,11 @@ def test_text_values(R):
 
 
 def test_ablation(R):
-    E1 = EXP["table1"]; A = R["ablation"]
+    E1 = EXP["ablation_three_runs"]; A = R["ablation"]
     for i, name in enumerate(["3D Haar DWT (ours)", "Max-pool + projection", "Space-to-depth"]):
         for ep, key in (("heldout", "heldout"), ("ds007045", "ds007045")):
             r = A[ep]["3_runs"]; assert [f"{r['variant_mean'][i]:.4f}", f"{r['variant_sd'][i]:.4f}"] == E1[name][key], (name, ep)
-    for k, name in (("dwt_minus_maxpool", "DWT $-$ max-pool"), ("dwt_minus_s2d", "DWT $-$ space-to-depth")):
+    for k, name in (("dwt_minus_maxpool", "DWT minus max-pool"), ("dwt_minus_s2d", "DWT minus space-to-depth")):
         got = [f"{v:+.4f}" for ep in ("heldout", "ds007045") for v in (A[ep]["3_runs"]["contrasts"][k][z] for z in ("diff", "lo", "hi"))]
         assert got == E1[name], (k, got)
         assert not A["heldout"]["3_runs"]["contrasts"][k]["significant"] and not A["ds007045"]["3_runs"]["contrasts"][k]["significant"]

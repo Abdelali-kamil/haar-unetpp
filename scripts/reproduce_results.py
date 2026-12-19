@@ -74,29 +74,29 @@ def main():
     R = {}; pd.set_option("display.width", 200)
     emp = pd.read_csv(RES / "sensitivity/ds007045_reference_et_empty.csv", index_col=0).et_empty   # cases without reference ET
     singles = METHODS + ["haar_unetpp_single"]
-    for folder, name in (("brats2021_test", "table2_brats2021"), ("ds007045", "table3_ds007045")):
+    for folder, name in (("brats2021_test", "Table 1, Dataset A test set"), ("ds007045", "Table 2, Dataset B")):
         t, ds = table(folder, singles); x = np.stack([d.Dice_Mean.values for d in ds], 1)
         cmp = compare(x[:, 8], x[:, :8]); lo, hi = ci(x[:, 8], 2000, 42)
         print(f"\n=== {name}: single networks (n={len(x)}) ===\n" + t.round(4).to_string())
         print("best/second:\n" + marks(t).to_string())
         print("ours vs each method (dagger = significant):", {LABEL[k]: c["significant"] for k, c in zip(METHODS, cmp)})
-        R[name] = dict(table=t.round(6).reset_index().to_dict("records"), marks=marks(t).reset_index().to_dict("records"),
+        R[folder] = dict(table=t.round(6).reset_index().to_dict("records"), marks=marks(t).reset_index().to_dict("records"),
                        ours_mean_ci_2000=[float(x[:, 8].mean()), float(lo), float(hi)],
                        comparisons={LABEL[k]: c for k, c in zip(METHODS, cmp)})
         if folder == "ds007045":
             # ET Dice on the cases with reference ET (the 14 cases without reference ET score 1 or 0)
             et = np.stack([d.Dice_ET.values for d in ds], 1); e = emp.loc[ds[0].index].values; pos = et[~e].mean(0)
             order = [LABEL[k] for k in np.array(singles)[np.argsort(-pos)]]
-            R[name]["et_reference_positive"] = dict(n=int((~e).sum()), n_without_reference_et=int(e.sum()),
+            R[folder]["et_reference_positive"] = dict(n=int((~e).sum()), n_without_reference_et=int(e.sum()),
                                                     ours_left_empty=int((et[e, 8] == 1).sum()), ours_mean=float(pos[8]),
                                                     ranking=order, means={LABEL[k]: float(v) for k, v in zip(singles, pos)})
-            nn = x[:, 8] - x[:, 0]; R[name]["ours_minus_nnunet_mean_ci"] = [float(nn.mean()), *map(float, ci(nn))]
-            if not a.skip_hl: R[name]["ours_minus_nnunet_hodges_lehmann"] = list(map(float, hodges_lehmann(nn)))
+            nn = x[:, 8] - x[:, 0]; R[folder]["ours_minus_nnunet_mean_ci"] = [float(nn.mean()), *map(float, ci(nn))]
+            if not a.skip_hl: R[folder]["ours_minus_nnunet_hodges_lehmann"] = list(map(float, hodges_lehmann(nn)))
             hd = t.loc[["Haar U-Net++ (ours)", "nnU-Net"]]
-            R[name]["undefined_hd95"] = hd.undefined_hd95.to_dict()
+            R[folder]["undefined_hd95"] = hd.undefined_hd95.to_dict()
             gap = hd.HD95_Mean.diff().iloc[-1] * -1; penalty = (hd.undefined_hd95.iloc[0] - hd.undefined_hd95.iloc[1]) * HD_PENALTY / (3 * len(x))
-            R[name]["mean_hd95_gap_to_nnunet"] = float(gap); R[name]["net_penalty_contribution"] = float(penalty)
-    # ---------------- ablation (Table 1, Fig. 3, sensitivity) ----------------
+            R[folder]["mean_hd95_gap_to_nnunet"] = float(gap); R[folder]["net_penalty_contribution"] = float(penalty)
+    # ---------------- ablation (Sect. 4.5, Fig. 4, sensitivity analyses) ----------------
     R["ablation"] = {}
     for ep, f in (("heldout", "heldout_mean_dice_per_case.csv"), ("ds007045", "ds007045_mean_dice_per_case.csv")):
         A = pd.read_csv(RES / "ablation" / f, index_col=0); u = A.values.reshape(len(A), 3, 6)   # variants: haar_dwt, maxpool, s2d

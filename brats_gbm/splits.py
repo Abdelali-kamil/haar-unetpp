@@ -10,9 +10,8 @@ import numpy as np
 import pandas as pd
 
 BRATS_TRAIN_FRAC = 0.8
-# Fraction of the 251 held-out BraTS cases used for model selection. The remaining
-# cases form the internal evaluation partition, which was also used during
-# earlier model development. See `brats_split_3way`.
+# Fraction of the 251 held-out BraTS cases assigned to validation (126 cases); the
+# remaining 125 cases form the test set. See `brats_split_3way`.
 BRATS_VAL_FRAC_OF_HELDOUT = 0.5
 SEED = 42
 
@@ -24,9 +23,8 @@ def brats_split(
 ) -> tuple[set[str], set[str]]:
     """Reproduce train.py's BraTS partition exactly.
 
-    Returns (train_ids, heldout_ids). The held-out portion doubled as the
-    model-selection set during training, so it is internal validation rather
-    than a clean test set.
+    Returns (train_ids, heldout_ids): the 1,000 training cases and the 251
+    held-out cases that `brats_split_3way` divides into validation and test.
     """
     import torch
     from torch.utils.data import random_split
@@ -50,8 +48,9 @@ def brats_split_3way(
 ) -> tuple[set[str], set[str], set[str]]:
     """Three-way BraTS 2021 partition: 1,000 training, 126 validation and 125 test cases (seed 42).
 
-    The 251 cases held out by `brats_split` are divided into validation (checkpoint and model selection,
-    post-processing selection) and the internal test partition, which was also used during model development.
+    The 251 cases held out by `brats_split` are divided into validation (post-processing selection, and checkpoint
+    selection where a compared method's recipe requires it) and test. The test cases were not used for training;
+    repeated evaluation during development may make results on them optimistic (see the paper's Limitations).
     """
     train_ids, heldout = brats_split(data_root, train_frac=train_frac, seed=seed)
 

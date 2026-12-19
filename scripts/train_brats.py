@@ -2,7 +2,7 @@
 """Train the 3D Haar-DWT U-Net++ (or an ablation control) on BraTS 2021.
 
 The split is fixed: 1,000 training, 126 validation and 125 test cases (splits/), asserted at start-up; --train-ids /
---oof-ids restrict training to one fold. The test cases are never read. Commands of the paper: configs/train_*.sh.
+--oof-ids restrict training to the 800 training cases of the ablation split. The test cases are never read. Commands of the paper: configs/train_*.sh.
 """
 import os
 import sys
@@ -261,11 +261,11 @@ def main():
                         help="encoder downsampling operator; 'dwt3d' is the proposed model, "
                              "'maxpool3d_matched' and 'space_to_depth' are the paper's controls")
     parser.add_argument("--norm", default="batch", choices=("batch", "instance", "group"),
-                        help="normalisation layer (batch = published model)")
+                        help="normalisation layer (group = published model)")
     parser.add_argument("--normalisation", default="minmax", choices=("minmax", "zscore"),
                         help="input intensity normalisation (minmax = published; zscore = per-channel over brain voxels)")
     parser.add_argument("--base-filters", type=int, default=16,
-                        help="width of the first stage (16 = published model); doubles per stage")
+                        help="width of the first stage (24 = published model); doubles per stage")
     parser.add_argument("--tag", type=str, default="segmentor",
                         help="checkpoint basename; <tag>_best.pth / <tag>_last.pth")
     parser.add_argument("--data-aug", dest="data_aug", action="store_true", default=True,
@@ -292,7 +292,7 @@ def main():
                              "initialisation, sampling and augmentation, never the split")
     parser.add_argument("--eval-every", type=int, default=1)
     # Recipe options; every option is off by default.
-    parser.add_argument("--train-ids", default=None, help="file: train only on these ids (a fold's training cases)")
+    parser.add_argument("--train-ids", default=None, help="file: train only on these ids (the 800 training cases of the ablation split)")
     parser.add_argument("--oof-ids", default=None, help="file: the held-out ids of the training subset (asserted disjoint; never used)")
     parser.add_argument("--no-val", action="store_true", help="no VAL loader, no VAL evaluation, no best checkpoint")
     parser.add_argument("--loss", default="focal_dice", choices=("focal_dice", "bce_batchdice"))
@@ -320,8 +320,7 @@ def main():
         print(f"[INFO] CUDA: {torch.version.cuda}")
         print(f"[INFO] GPU: {torch.cuda.get_device_name(device)}")
 
-    # Dataset. The split comes from brats_gbm.splits, the single source of truth,
-    # rather than a second random_split here that happened to agree with it.
+    # Dataset. The split comes from brats_gbm.splits, the single source of truth.
     train_dataset, val_dataset, test_ids = get_brats_train_val(
         seed=args.split_seed, data_aug=args.data_aug, normalisation=args.normalisation, aug_mode=args.aug)
     # the split must be the frozen 1000/126/125 split whatever --seed is.
@@ -333,14 +332,14 @@ def main():
     assert len(_tr) == len(train_dataset) == 1000 and not (set(_tr) & set(_test)), "training split differs / touches test"
     assert sorted(test_ids) == _test, "test split differs from the frozen split"
     if args.train_ids:   # Assertions
-        assert args.oof_ids, "--train-ids needs --oof-ids (the fold's held-out ids) for the disjointness checks"
+        assert args.oof_ids, "--train-ids needs --oof-ids (the 200 held-out ids of the ablation split) for the disjointness checks"
         _ids = open(args.train_ids).read().split(); _oof = open(args.oof_ids).read().split()
-        assert len(set(_ids)) == len(_ids) and len(set(_oof)) == len(_oof), "duplicate ids in the fold files"
+        assert len(set(_ids)) == len(_ids) and len(set(_oof)) == len(_oof), "duplicate ids in the split files"
         assert not (set(_ids) & set(_oof)), "training and held-out ids overlap"
         assert set(_ids) | set(_oof) == set(_tr), "training + held-out ids are not exactly the 1,000 training cases"
-        assert not ((set(_ids) | set(_oof)) & (set(_val) | set(_test))), "a VAL or TEST id is in the fold files"
+        assert not ((set(_ids) | set(_oof)) & (set(_val) | set(_test))), "a VAL or TEST id is in the split files"
         train_dataset.datas = [d for d in train_dataset.datas if d["id"] in set(_ids)]
-        assert sorted(d["id"] for d in train_dataset.datas) == sorted(_ids), "fold subset not matched"
+        assert sorted(d["id"] for d in train_dataset.datas) == sorted(_ids), "training subset not matched"
         print(f"[INFO] training subset: training on {len(train_dataset)} cases; {len(_oof)} held out")
     print(f"[INFO] Split: train={len(train_dataset)}, val={len(val_dataset)}, "
           f"test={len(test_ids)} (test is held out, never scored here)")
@@ -469,7 +468,7 @@ def main():
                     # LR from the optimizer's current one. optimizer.load_state_dict
                     # above has already restored the LR to its epoch-`start_epoch`
                     # value, so stepping start_epoch times would decay it a second
-                    # time (at epoch 132 that gave 7.06e-05 instead of 1.19e-04).
+                    # time.
                     # Just place the scheduler at the right epoch and let the next
                     # step() continue from the restored LR.
                     scheduler.last_epoch = start_epoch
@@ -651,10 +650,8 @@ def main():
         elif val_metric is not None:
             scheduler.step(val_metric)
 
-        # Persist last, and best-so-far. Writing one checkpoint per epoch costs
-        # ~125 MB each (weights + AdamW state), i.e. ~94 GB over a 750-epoch run,
-        # which does not fit on this machine alongside a second training arm.
-        # Resume needs `last`; evaluation needs `best`; nothing needs the rest.
+        # Persist last, and best-so-far, instead of one checkpoint per epoch (~125 MB each,
+        # weights + AdamW state). Resume needs `last`; evaluation needs `best`; nothing needs the rest.
         ckpt = {
             "epoch": epoch,
             "model_state": model.state_dict(),

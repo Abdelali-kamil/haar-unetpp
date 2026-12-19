@@ -1,5 +1,5 @@
 """Architecture checks: parameter counts reported in the paper, output shapes, deep supervision, and the identity
-DWT(x) = M s2d(x) with M = P (I_C kron H8) orthogonal (Sect. 3.3)."""
+DWT(x) = M s2d(x) with M = P (I_C kron H8) orthogonal (Sect. 3.2)."""
 import pathlib, sys
 import numpy as np, torch
 ROOT = pathlib.Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))

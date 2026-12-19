@@ -1,4 +1,4 @@
-"""Figure 4: per-case mean Dice of the nine single networks on (a) the BraTS 2021 test set and (b) ds007045.
+"""Figure 3: per-case mean Dice of the nine single networks on (a) the BraTS 2021 test set and (b) ds007045.
 Reads results/per_case. Usage: python scripts/figures/fig4_boxplots.py OUT.pdf"""
 import sys
 import os, json, pathlib, numpy as np, pandas as pd, matplotlib
@@ -35,7 +35,7 @@ def boxes(ax, d, title):
     for s in ("top", "right"): ax.spines[s].set_visible(False)
 W = 122 / 25.4; fig = plt.figure(figsize=(W, 2.35), dpi=300)
 pw, gap, left = 0.255, 0.225, 0.17
-for j, (d, t) in enumerate(((TEST, "(a) BraTS 2021 test (125)"), (EXT, "(b) Independent cohort (363)"))):
+for j, (d, t) in enumerate(((TEST, "(a) Dataset A test set (125)"), (EXT, "(b) Dataset B (363)"))):
     boxes(fig.add_axes([left + j * (pw + gap), 0.18, pw, 0.72]), d, t)
 fig.savefig(sys.argv[1])
 print("means:", {t: {k: f"{v.mean():.3f}" for k, v in d.items()} for t, d in (("ext", EXT), ("test", TEST))})

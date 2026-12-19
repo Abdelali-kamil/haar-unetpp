@@ -1,4 +1,4 @@
-"""Figure 3: run-level view of the downsampling ablation (three training runs per variant; open square = seed-42
+"""Figure 4: run-level view of the downsampling ablation (three training runs per variant; open square = seed-42
 Haar run, which was also used for recipe selection). Reads results/ablation/run_means.csv.
 Usage: python scripts/figures/fig3_ablation_runs.py OUT.pdf"""
 import sys, numpy as np, matplotlib
@@ -19,7 +19,7 @@ for arm, runs in RUNS.items():  # the per-run values reproduce Table 1 (mean and
         assert (round(v.mean(), 4), round(v.std(ddof=1), 4)) == TABLE1[arm][j], (arm, j, v.mean(), v.std(ddof=1))
 COL = {"Max-pool + projection": "#e07b39", "Space-to-depth": "#2a9d8f", "3D Haar DWT (ours)": "#3f85ca"}
 fig, axes = plt.subplots(1, 2, figsize=(122 / 25.4, 1.85), dpi=300)
-for j, (ax, title) in enumerate(zip(axes, ("(a) Held-out BraTS 2021 (200)", "(b) Independent cohort (363)"))):
+for j, (ax, title) in enumerate(zip(axes, ("(a) Dataset A held-out subset (200)", "(b) Dataset B (363)"))):
     for i, (arm, runs) in enumerate(RUNS.items()):
         v = np.array([r[j] for r in runs.values()])
         ax.plot([v.min(), v.max()], [i, i], color=COL[arm], lw=1.2, alpha=0.45, solid_capstyle="round")

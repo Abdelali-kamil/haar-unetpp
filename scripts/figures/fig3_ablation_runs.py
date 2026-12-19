@@ -11,12 +11,12 @@ _r = pd.read_csv(pathlib.Path(__file__).resolve().parents[2] / "results/ablation
 _name = {"maxpool_projection": "Max-pool + projection", "space_to_depth": "Space-to-depth", "haar_dwt": "3D Haar DWT (ours)"}
 RUNS = {_name[v]: {int(r.seed): (round(r.heldout, 4), round(r.ds007045, 4)) for r in _r[(_r.variant == v) & _r.seed.isin([42, 1, 2])].itertuples()}
         for v in ("maxpool_projection", "space_to_depth", "haar_dwt")}   # arm: {seed: (held-out 200, independent cohort 363)}
-TABLE1 = {"Max-pool + projection": ((0.9035, 0.0030), (0.9135, 0.0014)), "Space-to-depth": ((0.9014, 0.0010), (0.9114, 0.0038)),
+THREE_RUN_MEAN_SD = {"Max-pool + projection": ((0.9035, 0.0030), (0.9135, 0.0014)), "Space-to-depth": ((0.9014, 0.0010), (0.9114, 0.0038)),
           "3D Haar DWT (ours)": ((0.9019, 0.0016), (0.9121, 0.0011))}
 for arm, runs in RUNS.items():  # the per-run values reproduce the three-run means and SDs of Sect. 4.5 (4 decimals)
     for j in range(2):
         v = np.array([r[j] for r in runs.values()])
-        assert (round(v.mean(), 4), round(v.std(ddof=1), 4)) == TABLE1[arm][j], (arm, j, v.mean(), v.std(ddof=1))
+        assert (round(v.mean(), 4), round(v.std(ddof=1), 4)) == THREE_RUN_MEAN_SD[arm][j], (arm, j, v.mean(), v.std(ddof=1))
 COL = {"Max-pool + projection": "#e07b39", "Space-to-depth": "#2a9d8f", "3D Haar DWT (ours)": "#3f85ca"}
 fig, axes = plt.subplots(1, 2, figsize=(122 / 25.4, 1.85), dpi=300)
 for j, (ax, title) in enumerate(zip(axes, ("(a) Dataset A held-out subset (200)", "(b) Dataset B (363)"))):
